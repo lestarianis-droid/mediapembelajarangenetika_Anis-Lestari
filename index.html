@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mendel's Genetic Adventure</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{
+  --blue:#1769c2;
+  --dark:#123c70;
+  --light:#eaf6ff;
+  --green:#42bd91;
+  --purple:#9776e8;
+  --yellow:#ffd76c;
+  --white:#fff;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+i,em{color:inherit;font-style:italic}
+
+body{
+ font-family:'Nunito',sans-serif;
+ background:#eaf5ff;
+ color:#183e69;
+ overflow-x:hidden;
+}
+
+button{font-family:inherit;cursor:pointer;border:0}
+
+#app{
+ min-height:100vh;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 10% 10%,#d8efff,transparent 35%),
+ radial-gradient(circle at 90% 80%,#d9f8ed,transparent 35%),
+ linear-gradient(135deg,#edf7ff,#f6fbff);
+}
+
+.bg-decoration{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+
+.bubble{
+ position:absolute;
+ border-radius:50%;
+ background:rgba(255,255,255,.65);
+ box-shadow:inset 0 0 15px white,0 8px 25px #7db9e533;
+ animation:float 7s ease-in-out infinite;
+}
+
+.b1{width:90px;height:90px;top:10%;left:3%}
+.b2{width:40px;height:40px;top:70%;left:8%;animation-delay:2s}
+.b3{width:70px;height:70px;top:25%;right:5%;animation-delay:1s}
+.b4{width:35px;height:35px;bottom:8%;right:15%;animation-delay:3s}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 50%{transform:translateY(-22px) rotate(15deg)}
+}
+
+.page{
+ display:none;
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ padding:25px 5%;
+ animation:pageIn .6s ease;
+}
+.page.active{display:block}
+
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:25px;
+ flex-wrap:wrap;
+}
+
+.logo{
+ font-family:'Baloo 2';
+ font-size:23px;
+ font-weight:800;
+ color:var(--blue);
+}
+
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+
+.nav-btn{
+ background:white;
+ color:#2461a1;
+ padding:10px 17px;
+ border-radius:30px;
+ font-weight:900;
+ box-shadow:0 5px 15px #275b9220;
+ transition:.25s;
+}
+.nav-btn:hover{transform:translateY(-3px);background:#e1f2ff}
+
+.primary{
+ background:linear-gradient(135deg,#2479d2,#1556a4);
+ color:white;
+ padding:14px 27px;
+ border-radius:30px;
+ font-size:16px;
+ font-weight:900;
+ box-shadow:0 8px 0 #10447e,0 12px 20px #1a5b9c33;
+ transition:.2s;
+}
+.primary:hover{transform:translateY(-3px)}
+.primary:active{transform:translateY(5px);box-shadow:none}
+
+.secondary{
+ background:white;
+ color:#2461a1;
+ padding:12px 22px;
+ border-radius:25px;
+ font-weight:900;
+ box-shadow:0 5px 15px #275b9220;
+}
+
+h1,h2,h3{font-family:'Baloo 2',sans-serif}
+h1{font-size:clamp(35px,5vw,66px);line-height:1.05}
+h2{font-size:clamp(27px,4vw,40px)}
+h3{font-size:23px}
+
+.subtitle{font-size:18px;line-height:1.7;color:#587a9d}
+
+.card{
+ background:rgba(255,255,255,.92);
+ border:2px solid white;
+ border-radius:25px;
+ padding:24px;
+ box-shadow:0 12px 35px #285b9220;
+}
+
+.hero{
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:30px;
+ align-items:center;
+ min-height:75vh;
+}
+
+.hero-text{position:relative;z-index:2}
+.hero-text h1 span{color:#2479d2}
+.hero-text p{font-size:18px;line-height:1.8;margin:20px 0}
+
+.tag{
+ display:inline-block;
+ background:#d8f4e9;
+ color:#168b67;
+ border-radius:30px;
+ padding:8px 17px;
+ font-weight:900;
+ margin-bottom:15px;
+}
+
+.hero-art{
+ min-height:430px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.lab{
+ position:relative;
+ width:100%;
+ max-width:480px;
+ height:390px;
+ border-radius:45% 45% 35% 35%;
+ background:linear-gradient(145deg,#d9f2ff,#c5e5ff);
+ box-shadow:inset -15px -15px 35px #8ec4e955,0 25px 50px #3c80bd25;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.dna{
+ font-size:105px;
+ filter:drop-shadow(0 12px 8px #427bb455);
+ animation:dnaMove 4s ease-in-out infinite;
+}
+@keyframes dnaMove{
+ 0%,100%{transform:rotate(-10deg) translateY(0)}
+ 50%{transform:rotate(10deg) translateY(-18px)}
+}
+
+.orbit{
+ position:absolute;
+ border:2px dashed #71aee3;
+ border-radius:50%;
+ width:330px;height:150px;
+ animation:spin 12s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.orbit2{
+ position:absolute;
+ border:2px dotted #9c82e8;
+ border-radius:50%;
+ width:400px;height:220px;
+ animation:spin 18s linear infinite reverse;
+}
+
+.character{
+ position:absolute;
+ bottom:0;
+ font-size:110px;
+ filter:drop-shadow(0 10px 7px #24557b33);
+ animation:characterFloat 3s ease-in-out infinite;
+}
+.character.left{left:5%}
+.character.right{right:5%;animation-delay:1s}
+@keyframes characterFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
+}
+.welcome-note{
+ background:white;
+ border-radius:20px;
+ padding:15px 20px;
+ box-shadow:0 8px 25px #275b9220;
+ margin-top:22px;
+ line-height:1.6;
+ position:relative;
+}
+.welcome-note:before{
+ content:"";
+ position:absolute;
+ top:-10px;left:30px;
+ border-left:12px solid transparent;
+ border-right:12px solid transparent;
+ border-bottom:12px solid white;
+}
+
+/* KARAKTER */
+
+.people{
+ display:flex;
+ justify-content:center;
+ align-items:flex-end;
+ gap:15px;
+ flex-wrap:wrap;
+ margin:20px 0;
+}
+
+.person{
+ width:145px;
+ text-align:center;
+ animation:characterFloat 3s ease-in-out infinite;
+}
+.person:nth-child(2){animation-delay:.6s}
+.person:nth-child(3){animation-delay:1.2s}
+
+.person-emoji{
+ font-size:90px;
+ display:block;
+ filter:drop-shadow(0 8px 5px #204d7b30);
+}
+.person-label{
+ background:white;
+ padding:8px 10px;
+ border-radius:15px;
+ font-weight:900;
+ box-shadow:0 5px 15px #275b9220;
+}
+
+/* MAP */
+
+.map-title{text-align:center;margin:30px 0}
+.level-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:22px;
+ max-width:950px;
+ margin:25px auto;
+}
+
+.level-card{
+ position:relative;
+ border-radius:28px;
+ min-height:220px;
+ padding:25px;
+ overflow:hidden;
+ color:#214c78;
+ cursor:pointer;
+ background:white;
+ box-shadow:0 12px 30px #235c8d20;
+ transition:.3s;
+ border:3px solid white;
+}
+.level-card:hover{
+ transform:translateY(-9px) rotate(-1deg);
+ box-shadow:0 20px 35px #235c8d35;
+}
+.level-card.locked{opacity:.6;filter:grayscale(.6)}
+.level-card .level-icon{font-size:58px}
+.level-card h3{margin:8px 0}
+.level-card p{line-height:1.5}
+.level-number{
+ position:absolute;right:20px;top:10px;
+ font-size:45px;font-weight:900;opacity:.1;
+}
+.progress-wrap{
+ max-width:700px;margin:20px auto;
+ background:white;border-radius:30px;padding:15px 20px;
+}
+.progress-bar{
+ height:13px;background:#e5eff9;border-radius:20px;overflow:hidden;
+ margin-top:8px;
+}
+.progress-fill{
+ height:100%;width:0;
+ background:linear-gradient(90deg,#48c69c,#3186df);
+ border-radius:20px;transition:1s;
+}
+
+/* LESSON */
+
+.lesson-heading{
+ background:linear-gradient(120deg,#1768ba,#579de3);
+ border-radius:28px;
+ color:white;
+ padding:28px;
+ margin-bottom:25px;
+ position:relative;
+ overflow:hidden;
+}
+.lesson-heading:after{
+ content:"🧬";
+ position:absolute;
+ right:35px;top:0;
+ font-size:115px;opacity:.2;
+ animation:dnaMove 5s infinite;
+}
+.lesson-heading p{line-height:1.7;max-width:750px}
+
+.lesson-layout{
+ display:grid;
+ grid-template-columns:240px 1fr;
+ gap:20px;
+ align-items:start;
+}
+.lesson-menu{
+ position:sticky;top:15px;
+ display:grid;gap:9px;
+}
+.lesson-menu button{
+ background:white;padding:13px;border-radius:15px;
+ text-align:left;color:#315e89;font-weight:900;
+ box-shadow:0 4px 12px #285b9212;
+}
+.lesson-menu button.selected{
+ background:#1769c2;color:white;
+}
+.lesson-content{min-width:0}
+.topic{display:none;animation:pageIn .4s}
+.topic.active{display:block}
+.topic p{line-height:1.85;margin:12px 0}
+.topic ul{padding-left:22px;line-height:2}
+.topic h3{color:#1769c2;margin-top:15px}
+
+.info{
+ background:#eaf5ff;border-left:5px solid #2780cf;
+ border-radius:12px;padding:17px;margin:17px 0;line-height:1.7;
+}
+.green-info{
+ background:#e5f8ef;border-left:5px solid #43b88a;
+ border-radius:12px;padding:17px;margin:17px 0;line-height:1.7;
+}
+
+.two-col{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:17px;
+ margin:18px 0;
+}
+
+.visual{
+ background:linear-gradient(145deg,#e7f6ff,#f3fbff);
+ border-radius:20px;padding:20px;text-align:center;
+ min-height:150px;
+}
+.visual .big{font-size:65px;display:block}
+.visual strong{color:#1769c2}
+
+.ratio{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;margin:20px 0;
+}
+.ratio div{
+ padding:15px 5px;border-radius:15px;
+ text-align:center;background:#eaf5ff;
+ font-size:23px;font-weight:900;color:#1769c2;
+}
+
+/* PUNNETT */
+
+.punnett{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(45px,1fr));
+ gap:5px;
+ max-width:430px;margin:20px auto;
+}
+.punnett div{
+ min-height:55px;
+ display:grid;place-items:center;
+ background:#e5f2ff;border-radius:10px;
+ font-size:18px;font-weight:900;
+}
+.punnett .head{background:#1769c2;color:white}
+.punnett .result{background:#d8f4e9;color:#168b67}
+
+.gamete-row{
+ display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+ margin:20px;
+}
+.gamete{
+ background:#e2f4ff;border-radius:50%;
+ width:75px;height:75px;
+ display:grid;place-items:center;
+ font-weight:900;font-size:21px;
+ color:#1769c2;
+ box-shadow:0 5px 15px #1769c225;
+ animation:float 3s infinite;
+}
+
+/* GAME */
+
+.game-box{
+ background:white;border-radius:25px;padding:25px;
+ box-shadow:0 12px 35px #285b9220;
+ margin:20px 0;
+}
+.game-question{
+ font-size:20px;font-weight:900;line-height:1.6;
+ margin:15px 0;
+}
+.answer-list{display:grid;gap:12px}
+.answer{
+ background:#eef6ff;padding:15px 18px;
+ border-radius:15px;text-align:left;
+ color:#28577f;font-weight:800;
+ border:2px solid transparent;transition:.2s;
+}
+.answer:hover{border-color:#3987d1;transform:translateX(5px)}
+.answer.correct{background:#d9f8e9;border-color:#3dbb88}
+.answer.wrong{background:#ffe4e4;border-color:#e87575}
+.feedback{
+ display:none;padding:15px;border-radius:15px;
+ margin-top:15px;line-height:1.6;
+}
+.feedback.show{display:block}
+.score{font-weight:900;color:#1c8c68}
+.game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* FOOTER */
+
+.lesson-footer{
+ display:flex;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;margin-top:25px;
+}
+
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#0c2c4c99;z-index:20;
+ justify-content:center;align-items:center;padding:20px;
+}
+.modal.show{display:flex}
+.modal-content{
+ background:white;border-radius:25px;padding:30px;
+ max-width:500px;width:100%;text-align:center;
+ animation:pageIn .3s;
+}
+.modal-content p{line-height:1.7;margin:15px 0}
+
+.footer{
+ text-align:center;padding:25px;color:#6685a4;
+}
+
+/* CERTIFICATE */
+
+.certificate{
+ border:9px double #d9b34e;
+ background:linear-gradient(135deg,#fffef5,#fff);
+ padding:35px 20px;text-align:center;
+ border-radius:20px;max-width:750px;margin:20px auto;
+}
+.certificate h2{color:#b58b27}
+.certificate .medal{font-size:70px}
+
+/* RESPONSIVE */
+
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;text-align:center}
+ .hero-art{min-height:320px}
+ .lab{height:300px}
+ .character{font-size:70px}
+ .lesson-layout{grid-template-columns:1fr}
+ .lesson-menu{position:relative;display:flex;overflow-x:auto}
+ .lesson-menu button{min-width:145px}
+ .level-grid{grid-template-columns:1fr}
+ .two-col{grid-template-columns:1fr}
+ .ratio{grid-template-columns:repeat(2,1fr)}
+ .topbar{justify-content:center}
+ .lesson-heading:after{font-size:65px;right:5px}
+}
+
+@media(max-width:420px){
+ .page{padding:18px 4%}
+ .card{padding:17px}
+ .hero-text p{font-size:16px}
+ .person{width:100px}
+ .person-emoji{font-size:65px}
+}
+
+/* Ilustrasi konsep dan navigasi materi */
+.visual-explainer{margin:22px auto;max-width:1120px;border:2px solid #d8eaf8;background:linear-gradient(135deg,#ffffff,#eef8ff)}
+.diagram-flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+.diagram-node{display:flex;flex-direction:column;align-items:center;gap:7px;background:#fff;border:2px solid #d6e8f5;border-radius:20px;padding:14px;min-width:125px;box-shadow:0 8px 18px #1b5c8915}
+.diagram-node svg{width:82px;height:82px}.diagram-node small{font-size:12px;text-align:center;color:#54718a}.diagram-arrow{font-size:25px;font-weight:900;color:#357bb6}
+.gamete-explanation{max-width:760px;margin:18px auto 10px;padding:12px 18px;border-radius:14px;background:#e8f3ff;border:1px solid #c9e0f5;color:#234f78;font-size:16px;font-weight:900;line-height:1.5;text-align:center;white-space:normal;transform:none!important;writing-mode:horizontal-tb!important;letter-spacing:normal}
+.allele-pair{display:flex;gap:8px}.allele-pair b,.gene-card b{display:grid;place-items:center;width:38px;height:48px;border-radius:12px;background:#e5f5e9;color:#24734a;font-size:25px}
+.segregation-visual{text-align:center;background:#f5fbff;border-radius:22px;padding:18px}.parent-pair,.gamete-row,.punnett-mini{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px auto}.gene-card{background:#fff;padding:12px 14px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 5px 15px #194e7415;min-width:150px;max-width:210px;flex:1 1 150px;box-sizing:border-box}.gene-card b{width:auto!important;min-width:66px;height:auto!important;min-height:42px;padding:7px 10px;box-sizing:border-box;font-size:clamp(17px,2vw,22px)!important;letter-spacing:1px;white-space:nowrap}.gene-card small{display:block;font-size:13px;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:anywhere;max-width:100%;color:#34536c;font-weight:700}.gamete-row span,.punnett-mini span{background:#e8f4ff;border:2px solid #9dc8e8;border-radius:12px;padding:12px 18px;font-weight:900;color:#245a83}.punnett-mini span{background:#fff2d9;border-color:#f0c77d;font-size:20px}.pattern-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:20px 0}.pattern-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:#fff;padding:18px;border-radius:18px;border:2px solid #e1edf5}.pattern-item span{font-size:42px}.pattern-item small{color:#54718a}
+@media(max-width:650px){.diagram-arrow{transform:rotate(90deg)}.diagram-node{min-width:110px}.visual-explainer{padding:14px}}
+
+/* Ilustrasi ilmiah berbeda untuk setiap bab */
+.lesson-illustration{margin:20px 0;padding:16px;border-radius:22px;background:linear-gradient(135deg,#f2f9ff,#ffffff);border:1px solid #d8eafa;box-shadow:0 8px 22px #28639b12;overflow:hidden}
+.lesson-illustration svg{display:block;width:100%;height:auto;max-height:270px}
+.lesson-illustration figcaption{font-size:13px;text-align:center;color:#45698e;font-weight:800;margin-top:8px}
+.diagram-label{font-family:Arial,sans-serif;font-weight:700;fill:#173e68}
+
+/* PERBAIKAN TAMPILAN MATERI: hilangkan dekorasi miring yang dapat menutupi teks */
+.lesson-heading:after{content:none!important;display:none!important;animation:none!important;}
+.topic i,.topic em{color:#183e69!important;font-style:normal!important;transform:none!important;text-shadow:none!important;background:transparent!important;}
+.topic .info,.topic .green-info,.topic .visual,.topic .lesson-illustration{transform:none!important;}
+.topic .info:before,.topic .info:after,.topic .green-info:before,.topic .green-info:after{content:none!important;}
+.topic{overflow:visible;}
+.mendel-portrait-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:linear-gradient(135deg,#eef7ff,#f8fbff);border:1px solid #d7e9f8;border-radius:22px;padding:18px;margin:16px 0;}
+.mendel-portrait{width:190px;max-width:100%;height:auto;display:block;border-radius:16px;object-fit:cover;box-shadow:0 10px 24px #244e7728;border:5px solid white;}
+.mendel-portrait-caption{font-size:13px;color:#56718d;margin-top:7px;line-height:1.5;}
+.mendel-portrait-copy{flex:1;min-width:220px;}
+.mendel-portrait-copy p{line-height:1.75;}
+@media(max-width:600px){.mendel-portrait{width:155px;margin:auto}.mendel-portrait-wrap{justify-content:center;text-align:center}}
+
+.concept-visual-grid{align-items:stretch}
+.concept-visual{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;min-height:255px;padding:18px}
+.concept-photo{width:100%;max-width:230px;height:135px;object-fit:contain;background:#fff;border-radius:14px;padding:6px}
+.concept-svg{display:block;width:100%;max-width:270px;height:135px;background:#fff;border-radius:14px;padding:5px}
+.concept-visual strong{font-size:19px;color:#1769c2}
+.concept-visual p{line-height:1.55}
+.image-credit{font-size:11px;color:#7189a2;font-weight:700}
+.music-float{position:fixed;right:18px;bottom:18px;z-index:50;background:#1769c2;color:#fff;border-radius:999px;padding:12px 18px;font:900 14px 'Nunito',sans-serif;box-shadow:0 8px 24px #123c7040;border:2px solid #fff;cursor:pointer}
+.music-float:hover{transform:translateY(-2px)}
+@media(max-width:600px){.music-float{right:10px;bottom:10px;padding:10px 14px}.concept-visual{min-height:0}}
+
+/* GAME HUB: permainan tampil langsung, jelas, dan responsif */
+.game-choice-grid .level-card{width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit;}
+.game-choice-grid .level-card:focus-visible{outline:4px solid #58c8bd;outline-offset:4px}
+.game-hub-card{background:linear-gradient(135deg,#e8fffb,#eef0ff 55%,#fff0e8);border:1px solid #fff;box-shadow:0 9px 0 #d8e1f1,0 22px 42px #536b9b25,inset 0 2px 0 #fff}
+.game-hub-heading{text-align:center;margin-bottom:12px}
+.game-hub-heading h2{margin:10px 0 5px;color:#365b91}
+#hubGamePlayBox{min-height:280px}
+#hubGamePlayBox .game-picture-card{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px;border-radius:15px;background:linear-gradient(145deg,#fff,#eaf4ff);box-shadow:0 5px 0 #d6e2f1,0 10px 18px #45618b20}
+#hubGamePlayBox .game-picture-card .picture{font-size:38px}
+#hubGamePlayBox .visual{background:linear-gradient(145deg,#fff,#e9f3ff);border-radius:17px;box-shadow:0 5px 0 #d5e0ef,0 10px 18px #45618b18}
+
+/* GAME EDUKASI: arena inline agar permainan langsung terbuka di halaman yang dipilih */
+.arcade-play-inline{display:block;margin:22px 0;padding:clamp(14px,2.5vw,28px);border-radius:28px;background:linear-gradient(145deg,#e7fbff 0%,#f1eaff 48%,#fff0e7 100%);border:2px solid #ffffff;box-shadow:0 18px 45px rgba(43,75,130,.18),inset 0 2px 0 rgba(255,255,255,.9)}
+.arcade-play-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.arcade-play-heading h2{margin:8px 0;color:#294b78}
+.arcade-game-box{display:block!important;min-height:260px;background:rgba(255,255,255,.94)!important;color:#203653!important}
+#arcadeGameBox .game-question,#arcadeGameBox .visual{color:#203653!important}
+#arcadeGameBox .feedback{display:block!important;min-height:48px}
+#arcadeGameBox button{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){.arcade-play-heading{align-items:stretch}.arcade-play-heading button{width:100%}.arcade-play-inline{padding:12px}}
+
+/* Tipografi seragam untuk judul Capaian dan Tujuan Pembelajaran */
+#objectives .learning-section-title{
+ margin:0 0 12px;
+ font-family:'Baloo 2',sans-serif;
+ font-size:22px;
+ line-height:1.3;
+ font-weight:900;
+ color:#2457a6;
+ letter-spacing:.1px;
+}
+#objectives .learning-objective{
+ margin:0 0 10px;
+ padding:12px 15px;
+ border-radius:14px;
+ background:linear-gradient(135deg,#f7fbff 0%,#f1efff 100%);
+ color:#263d68;
+ font-size:16px;
+ line-height:1.65;
+ font-weight:600;
+ border:1px solid rgba(91,125,190,.13);
+}
+#objectives .learning-objective:last-child{margin-bottom:0}
+#objectives .topbar .logo{font-size:23px}
+
+/* KUNCI TAHAP PETA: pos terbuka/terkunci mengikuti penyelesaian misi sebelumnya */
+#map .journey-stop{overflow:visible;}
+#map .journey-lock{position:absolute;right:-10px;top:-12px;z-index:4;width:36px;height:36px;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:#fff0bf;font-size:19px;box-shadow:0 3px 9px #253d2833}
+#map .journey-stop.is-locked{background:linear-gradient(145deg,#e5e8e2,#cbd2c8);border-color:#aab5a8;color:#657064;filter:saturate(.55);box-shadow:0 6px 0 #6c786b33,0 8px 16px #253d2820;}
+#map .journey-stop.is-locked .stop-icon{filter:grayscale(.8);opacity:.65}
+#map .journey-stop.is-locked b,#map .journey-stop.is-locked strong,#map .journey-stop.is-locked small{color:#657064}
+#map .journey-stop.is-locked em{color:#7a6250}
+#map .journey-stop:not(.is-locked) .journey-lock{background:#e1f7dc}
+#map .journey-stop:focus-visible{outline:4px solid #f2bd4c;outline-offset:4px}
+</style>
+
+<style id="revision-visual-game-audio">
+#sortCards1 .visual,#sortCards2 .visual,#sortCards3 .visual{background:linear-gradient(145deg,#ffffff,#edf7ff);border-radius:17px;transition:transform .18s,box-shadow .18s}
+#sortCards1 .visual:hover,#sortCards2 .visual:hover,#sortCards3 .visual:hover{transform:translateY(-3px);box-shadow:0 9px 20px #28577f25}
+#game1 .game-question{line-height:1.65}
+#game1 .game-actions{display:flex;flex-wrap:wrap;gap:10px}
+#backgroundMusic{display:none}
+</style>
+
+
+<style id="revision-layout-text-alignment">
+/* Rapikan teks: tidak miring, tidak vertikal, dan tidak keluar dari kotak */
+.topic h1,.topic h2,.topic h3,.topic h4,.topic p,.topic li,.topic span,
+.topic strong,.topic b,.topic small,.topic label,.topic button,
+.page h1,.page h2,.page h3,.page h4,.page p,.page li,
+.card h1,.card h2,.card h3,.card h4,.card p,.card li,
+.level-card h1,.level-card h2,.level-card h3,.level-card p,
+.lesson-heading,.lesson-heading *,.info,.green-info,.visual,
+.lesson-illustration figcaption,.concept-visual strong,.concept-visual p,
+.game-question,.feedback,.gamete-explanation,.diagram-node small,
+.person-label,.welcome-note{
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  transform:none!important;
+  rotate:none!important;
+  skew:none!important;
+  font-style:normal!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.topic .info,.topic .green-info,.topic .visual,
+.topic .lesson-illustration,.card,.level-card,
+.concept-visual,.visual-explainer,.welcome-note{
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.topic p,.topic li,.card p,.level-card p,.concept-visual p{
+  line-height:1.65;
+  text-align:left;
+}
+.lesson-heading{
+  display:block;
+  width:100%;
+  text-align:center;
+  line-height:1.25;
+  padding:0 8px;
+}
+.topic .info,.topic .green-info{
+  display:block;
+  width:100%;
+  padding:14px 16px;
+  border-radius:16px;
+  line-height:1.65;
+}
+.topic .info *,.topic .green-info *{
+  max-width:100%;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+  white-space:normal!important;
+}
+@media(max-width:650px){
+ .topic .info,.topic .green-info{padding:12px}
+ .topic h2,.topic h3{line-height:1.3;overflow-wrap:anywhere}
+}
+</style>
+
+
+<style id="dashboard-3d-color-refresh">
+/* Penyegaran dashboard utama: warna lebih hidup dan efek kedalaman 3D */
+#intro{
+ background:
+  radial-gradient(ellipse at 78% 18%,rgba(255,190,105,.28),transparent 28%),
+  radial-gradient(ellipse at 12% 78%,rgba(151,118,232,.20),transparent 30%),
+  linear-gradient(135deg,#e9f5ff 0%,#f4efff 48%,#e6fff5 100%);
+}
+#intro:before{
+ content:"";position:absolute;inset:12px 2.5%;border-radius:34px;
+ background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,255,255,.12));
+ border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 24px 60px rgba(54,89,150,.10);
+ pointer-events:none;z-index:-1;
+}
+#intro .topbar{padding:12px 18px;border-radius:22px;background:rgba(255,255,255,.72);border:1px solid #fff;box-shadow:0 9px 25px rgba(55,91,145,.12);backdrop-filter:blur(12px)}
+#intro .logo{color:#2857b7;text-shadow:0 2px 0 #fff,0 4px 12px rgba(49,92,177,.18);letter-spacing:.4px}
+#intro .hero{gap:clamp(22px,4vw,55px);min-height:72vh;padding:24px 2.5% 10px}
+#intro .hero-text{
+ padding:clamp(22px,3vw,38px);border-radius:32px;
+ background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,247,255,.88));
+ border:1px solid #fff;box-shadow:0 13px 0 rgba(89,131,190,.10),0 25px 55px rgba(55,89,145,.16),inset 0 2px 0 #fff;
+ position:relative;overflow:hidden;
+}
+#intro .hero-text:after{content:"✦";position:absolute;right:22px;top:12px;font-size:45px;color:#ffc85b;text-shadow:0 4px 0 #f0a93e,0 8px 14px #d99b3b55;transform:rotate(12deg)}
+#intro .tag{background:linear-gradient(135deg,#d8fff0,#c9f2ff);color:#087c79;border:1px solid #fff;box-shadow:0 5px 0 #b7e7e5,0 9px 18px #4aa7a333}
+#intro .hero-text h1{color:#253f82;text-shadow:0 3px 0 #fff,0 7px 15px rgba(47,79,145,.13);letter-spacing:.5px}
+#intro .hero-text h1 span{background:linear-gradient(90deg,#2688dc 0%,#8061d9 48%,#e46ca7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 1px rgba(91,91,173,.13))}
+#intro .hero-text p{color:#4c6488}
+#intro .primary{background:linear-gradient(135deg,#ff9e55,#f06c86 55%,#a66be0);box-shadow:0 7px 0 #b64e80,0 13px 22px rgba(207,91,137,.28);border:1px solid rgba(255,255,255,.8)}
+#intro .primary:hover{transform:translateY(-4px);filter:saturate(1.12)}
+#intro .secondary{background:linear-gradient(145deg,#fff,#e8f3ff);color:#315ca8;border:1px solid #fff;box-shadow:0 6px 0 #c7d9f0,0 10px 18px rgba(51,91,153,.13)}
+#intro .secondary:hover{transform:translateY(-3px);background:linear-gradient(145deg,#fff,#e8eaff)}
+#intro .hero-art{perspective:1000px;min-height:450px}
+#intro .lab{
+ max-width:500px;height:410px;border-radius:46% 54% 42% 48%;
+ background:radial-gradient(circle at 35% 24%,#fff 0 5%,transparent 28%),linear-gradient(145deg,#c9f6f0 0%,#a9d9ff 43%,#d9c8ff 100%);
+ border:8px solid rgba(255,255,255,.72);
+ box-shadow:inset 13px 13px 28px rgba(255,255,255,.9),inset -18px -20px 35px rgba(87,105,187,.22),0 16px 0 rgba(96,126,190,.14),0 32px 55px rgba(61,91,157,.25);
+ transform:rotateY(-8deg) rotateX(4deg);transform-style:preserve-3d;
+}
+#intro .lab:before{content:"";position:absolute;inset:22px;border-radius:inherit;border:2px solid rgba(255,255,255,.7);box-shadow:inset 0 0 25px rgba(255,255,255,.4);pointer-events:none}
+#intro .dna{font-size:clamp(100px,12vw,145px);filter:drop-shadow(0 15px 8px rgba(37,75,133,.3));text-shadow:0 5px 0 rgba(255,255,255,.35)}
+#intro .orbit{border-color:#fff;width:78%;height:39%;border-width:3px;box-shadow:0 0 15px rgba(255,255,255,.7)}
+#intro .orbit2{border-color:#a66be0;width:94%;height:57%;border-width:3px;filter:drop-shadow(0 4px 3px #8763c955)}
+#intro .character{font-size:clamp(76px,8vw,112px);filter:drop-shadow(0 13px 6px rgba(39,66,117,.32));z-index:2}
+#intro .character.left{left:1%}#intro .character.right{right:1%}
+#intro .welcome-note{background:linear-gradient(135deg,#fff7d9,#fff);border:1px solid #fff2bd;box-shadow:0 7px 0 #f1d99a,0 13px 22px rgba(173,132,49,.13);color:#74552a}
+#intro .welcome-note:before{border-bottom-color:#fff7d9}
+#intro .people{gap:clamp(15px,3vw,35px);margin:20px auto 28px}
+#intro .person{padding:12px 12px 14px;border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(235,245,255,.9));border:1px solid white;box-shadow:0 7px 0 rgba(93,124,180,.13),0 16px 25px rgba(61,91,145,.13);transition:transform .25s}
+#intro .person:hover{transform:translateY(-7px) rotate(-2deg)}
+#intro .person-emoji{filter:drop-shadow(0 9px 5px rgba(45,70,112,.25))}
+#intro .person-label{background:linear-gradient(135deg,#e7f4ff,#f1eaff);color:#435c9c;border:1px solid #fff;box-shadow:0 4px 0 #d6dff2}
+#intro .bubble{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(166,222,255,.35));border:1px solid rgba(255,255,255,.9);box-shadow:inset -8px -9px 14px rgba(98,153,211,.18),inset 5px 5px 12px #fff,0 12px 22px rgba(74,120,177,.12)}
+@media(max-width:760px){#intro .hero{padding:10px 0}#intro .hero-text{padding:24px 18px}#intro .hero-art{min-height:330px}#intro .lab{height:300px;transform:none}#intro:before{inset:5px 2%}}
+</style>
+<body>
+
+<div id="app">
+<div class="bg-decoration">
+ <div class="bubble b1"></div>
+ <div class="bubble b2"></div>
+ <div class="bubble b3"></div>
+ <div class="bubble b4"></div>
+</div>
+
+<!-- INTRO -->
+<section class="page active" id="intro">
+
+ <div class="topbar">
+  <div class="logo">🧬 MENDEL'S GENETIC ADVENTURE</div>
+  <div class="top-actions">
+  </div>
+ </div>
+
+ <div class="hero">
+  <div class="hero-text">
+   <span class="tag">🔬 PETUALANGAN SAINS KELAS IX</span>
+   <h1>MENDEL'S<br><span>GENETIC</span><br>ADVENTURE!</h1>
+   <p>
+    Hai, penjelajah genetika! 🌱
+    Siap memulai petualangan seru bersama Profesor Genia untuk mengungkap eksperimen Gregor Mendel pada tanaman ercis? Pelajari sifat dominan dan resesif, pasangan alel, Hukum Segregasi (Mendel I), serta Hukum Asortasi Bebas (Mendel II). Amati persilangan monohibrid dan dihibrid melalui cerita, ilustrasi, dan tantangan interaktif. Pecahkan setiap misi dan jadilah detektif genetika!
+   </p>
+   <button class="primary" onclick="startAdventure()">🚀 MULAI PETUALANGAN</button>
+   <button class="secondary" onclick="openPage('materials')" style="margin:8px">📚 Materi Pembelajaran</button>
+   <button class="secondary" onclick="openPage('guide')" style="margin:8px">📖 Petunjuk Permainan</button>
+   <button class="secondary" onclick="openPage('games')" style="margin:8px">🎮 Game Edukasi</button>
+   <button class="primary" onclick="openPage('map')" style="margin:8px">🗺️ Jelajahi Peta</button>
+
+   <div class="welcome-note">
+    <strong>👩‍🔬 Profesor Genia berkata:</strong>
+    <div id="speechText">
+     "Halo, ilmuwan muda! Siap mengikuti jejak Gregor Mendel melalui eksperimen tanaman ercis? Mari temukan bagaimana alel dominan dan resesif diwariskan, pelajari Hukum Segregasi Mendel I dan Hukum Asortasi Bebas Mendel II, lalu pecahkan tantangan persilangan monohibrid dan dihibrid bersama Profesor Genia!"
+    </div>
+   </div>
+  </div>
+
+  <div class="hero-art">
+   <div class="lab">
+    <div class="orbit"></div>
+    <div class="orbit2"></div>
+    <div class="dna">🧬</div>
+    <div class="character left">👩🏻‍🔬</div>
+    <div class="character right">👨🏻‍🎓</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="people">
+  <div class="person">
+   <span class="person-emoji">👩🏻‍🔬</span>
+   <div class="person-label">Profesor Genia</div>
+  </div>
+  <div class="person">
+   <span class="person-emoji">👧🏻</span>
+   <div class="person-label">Luna</div>
+  </div>
+  <div class="person">
+   <span class="person-emoji">👦🏻</span>
+   <div class="person-label">Raka</div>
+  </div>
+ </div>
+
+</section>
+
+<!-- GUIDE: PETUNJUK PERMAINAN SAJA -->
+<section class="page" id="guide">
+ <div class="topbar"><div class="logo">🎮 PETUNJUK PERMAINAN</div><div class="top-actions"><button class="nav-btn" onclick="openPage('intro')">🏠 Beranda</button><button class="nav-btn" onclick="openPage('games')">🎮 Game Edukasi</button></div></div>
+ <div class="card">
+  <h2>Petunjuk Bermain</h2>
+  <p class="subtitle">Gunakan panduan ini saat mengerjakan permainan genetika.</p>
+  <div class="two-col">
+   <div class="visual"><span class="big">🎯</span><strong>1. Pilih permainan</strong><p>Pilih permainan dari menu Game Edukasi atau temukan tantangan melalui peta petualangan.</p></div>
+   <div class="visual"><span class="big">🧩</span><strong>2. Baca misi</strong><p>Perhatikan cerita, tujuan, dan instruksi pada setiap tantangan sebelum menjawab.</p></div>
+   <div class="visual"><span class="big">🖱️</span><strong>3. Kerjakan tantangan</strong><p>Klik, susun, kelompokkan, atau pilih jawaban sesuai bentuk permainan. Beberapa tantangan meminta kamu menyusun persilangan.</p></div>
+   <div class="visual"><span class="big">⭐</span><strong>4. Dapatkan skor</strong><p>Jawaban tepat akan menambah skor atau bintang. Baca umpan balik untuk memahami jawaban.</p></div>
+  </div>
+  <div class="info"><strong>Tips:</strong> kerjakan dengan teliti, baca kembali umpan balik, dan coba lagi jika jawabanmu belum tepat.</div>
+  <button class="primary" onclick="openPage('games')">PILIH GAME EDUKASI →</button>
+ </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="page" id="objectives">
+ <div class="topbar">
+  <div class="logo">🎯 CAPAIAN DAN TUJUAN PEMBELAJARAN</div>
+  <div class="top-actions">
+   <button class="nav-btn" onclick="openPage('intro')">🏠 Beranda</button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="info" style="margin-bottom:18px">
+   <h3 class="learning-section-title">Capaian Pembelajaran</h3>
+   <p style="margin:0">Peserta didik mengidentifikasi pewarisan sifat dan penerapan bioteknologi dalam kehidupan sehari-hari.</p>
+  </div>
+  <div class="info" style="margin-bottom:18px">
+   <h3 class="learning-section-title">Tujuan Pembelajaran</h3>
+   <div class="learning-objective">1. Mengidentifikasi konsep dasar pewarisan sifat yang meliputi DNA, gen, kromosom, alel, genotipe, dan fenotipe.</div>
+   <div class="learning-objective">2. Menjelaskan prinsip pewarisan sifat berdasarkan Hukum Mendel I (Hukum Segregasi) dan Hukum Mendel II (Hukum Asortasi Bebas).</div>
+   <div class="learning-objective">3. Menerapkan prinsip Hukum Mendel I dan Hukum Mendel II dalam menyelesaikan persilangan monohibrid dan dihibrid.</div>
+   <div class="learning-objective">4. Menganalisis hasil persilangan monohibrid dan dihibrid untuk menentukan perbandingan genotipe dan fenotipe serta menghubungkannya dengan pola pewarisan sifat dalam kehidupan sehari-hari.</div>
+  </div>
+  <div style="text-align:center;margin-top:22px">
+   <p style="margin-bottom:14px;font-weight:800">Setelah memahami capaian dan tujuan pembelajaran, pilih materi yang ingin dipelajari.</p>
+   <button class="primary" onclick="openPage('materials')">📚 MASUK KE MATERI PEMBELAJARAN →</button>
+  </div>
+ </div>
+</section>
+
+<!-- MATERI PEMBELAJARAN: TERPISAH DARI PETUNJUK -->
+<section class="page" id="materials">
+ <div class="topbar">
+  <div class="logo">📚 MATERI PEMBELAJARAN</div>
+  <div class="top-actions">
+   <button class="nav-btn" onclick="openPage('intro')">🏠 Beranda</button>
+   <button class="nav-btn" onclick="openPage('games')">🎮 Game Edukasi</button>
+   <button class="nav-btn" onclick="openPage('map')">🗺️ Jelajahi Peta</button>
+  </div>
+ </div>
+ <div class="map-title">
+  <span class="tag">PUSAT MATERI GENETIKA</span>
+  <h2>Pilih Materi yang Ingin Kamu Pelajari 🌱</h2>
+  <p class="subtitle">Pilih bab mana saja. Materi prinsip dasar pewarisan sifat disusun berurutan dari pengertian hereditas, Gregor Mendel, materi genetik, hingga istilah genotipe dan fenotipe.</p>
+ </div>
+ <div class="level-grid">
+  <div class="level-card" onclick="openMaterial(1)"><span class="level-number">01</span><span class="level-icon">🧬</span><h3>PRINSIP DASAR PEWARISAN SIFAT</h3><p>Gregor Mendel, DNA, gen, kromosom, dominan, resesif, homozigot, heterozigot, genotipe, dan fenotipe.</p><br><strong>📖 Buka Materi →</strong></div>
+  <div class="level-card" onclick="openMaterial(2)"><span class="level-number">02</span><span class="level-icon">🌼</span><h3>HUKUM SEGREGASI (MENDEL I)</h3><p>Pembentukan gamet dan persilangan monohibrid.</p><br><strong>📖 Buka Materi →</strong></div>
+  <div class="level-card" onclick="openMaterial(3)"><span class="level-number">03</span><span class="level-icon">🌻</span><h3>HUKUM ASORTASI BEBAS (MENDEL II)</h3><p>Persilangan dihibrid dan kombinasi alel.</p><br><strong>📖 Buka Materi →</strong></div>
+  <div class="level-card" onclick="openMaterial(4)"><span class="level-number">04</span><span class="level-icon">🔍</span><h3>PENYIMPANGAN SEMU HUKUM MENDEL</h3><p>Pengenalan singkat tentang interaksi antargen.</p><br><strong>📖 Buka Materi →</strong></div>
+ </div>
+</section>
+
+<!-- GAME HUB: MENU GAME + AREA PERMAINAN LANGSUNG -->
+<section class="page" id="games">
+ <div class="topbar"><div class="logo">🎮 GAME EDUKASI GENETIKA</div><div class="top-actions"><button class="nav-btn" onclick="openPage('intro')">🏠 Beranda</button><button class="nav-btn" onclick="openPage('guide')">📖 Petunjuk Permainan</button><button class="nav-btn" onclick="openPage('map')">🗺️ Jelajahi Peta</button></div></div>
+ <div class="map-title"><span class="tag">GENETIC ARCADE · ARENA PERMAINAN</span><h2>Selamat Datang di Laboratorium Tantangan! 🧬</h2><p class="subtitle">Berbeda dari mini game di akhir materi, di sini kamu akan bermain melalui misi visual, mencocokkan gambar, menyusun puzzle, dan memecahkan kasus pewarisan sifat.</p></div>
+ <div class="card certificate-access-card" style="text-align:center;margin:14px 0 20px;padding:18px">
+  <h3 style="margin:0 0 8px">🏅 PUSAT SERTIFIKAT</h3>
+  <p id="arcadeCertificateStatus" style="margin:0 0 12px">Selesaikan 3 game edukasi untuk membuka sertifikat dan melihat akumulasi nilaimu.</p>
+  <button class="primary" type="button" onclick="goToArcadeCertificate()">🏅 LIHAT / UNDUH SERTIFIKAT</button>
+ </div>
+ <div class="level-grid game-choice-grid">
+  <button class="level-card" type="button" onclick="launchArcade(1)"><span class="level-icon">🧩</span><h3>GENE MEMORY MATCH</h3><p>Balik kartu dan temukan pasangan gambar dengan konsep genetika yang tepat.</p><strong>▶ Mainkan permainan memori</strong></button>
+  <button class="level-card" type="button" onclick="launchArcade(2)"><span class="level-icon">🌼</span><h3>MENDEL'S GARDEN SORT</h3><p>Amati ilustrasi biji ercis, lalu seret setiap gambar ke kelompok sifat yang sesuai.</p><strong>▶ Mainkan tantangan sortir</strong></button>
+  <button class="level-card" type="button" onclick="launchArcade(3)"><span class="level-icon">🔎</span><h3>GENETIC FAMILY MYSTERY</h3><p>Jadilah detektif keluarga. Baca petunjuk sifat dan pecahkan kasus pewarisan.</p><strong>▶ Pecahkan kasus</strong></button>
+ </div>
+ <div id="arcadePlayInline" class="arcade-play-inline" style="display:none">
+  <div class="arcade-play-heading"><div><span class="tag">ARENA PERMAINAN AKTIF</span><h2 id="arcadeGameTitle">Misi Genetika</h2><p id="arcadeGameSubtitle" class="subtitle">Selesaikan tantangan dan buktikan pemahamanmu.</p></div><button class="secondary" type="button" onclick="backToArcadeMenu()">← KEMBALI KE PILIHAN GAME</button></div>
+  <div id="arcadeGameBox" class="game-box arcade-game-box"></div>
+ </div>
+ <div class="card" id="gamesMapLink" style="text-align:center;margin-top:20px"><p>Ingin melanjutkan petualangan belajar berdasarkan urutan bab?</p><button class="primary" onclick="openPage('map')">🗺️ JELAJAHI PETA PEMBELAJARAN</button></div>
+ <section class="card" id="arcadeCertificateArea" style="display:none;margin-top:22px;text-align:center">
+  <div class="certificate" id="arcadeCertificate">
+   <div class="medal">🏅</div><h2>SERTIFIKAT PENYELESAIAN GAME EDUKASI</h2>
+   <p>Diberikan kepada:</p><input id="arcadePlayerName" placeholder="Tuliskan nama lengkap" style="padding:12px;border:2px solid #e5c875;border-radius:12px;width:100%;max-width:360px;text-align:center;font-size:17px">
+   <h2 style="color:#246b83;margin:14px 0">GENETIC ADVENTURE EXPLORER</h2>
+   <p>Telah menyelesaikan seluruh rangkaian Game Edukasi Mendel’s Genetic Adventure.</p>
+   <div class="ratio" style="margin:16px auto;max-width:520px"><div><span id="arcadeFinalScore">0</span><br><small>Total Skor</small></div><div><span id="arcadeFinalCorrect">0</span><br><small>Benar</small></div><div><span id="arcadeFinalWrong">0</span><br><small>Salah</small></div><div><span id="arcadeFinalGames">0/3</span><br><small>Game Selesai</small></div></div>
+   <p id="arcadeCertificateDate"></p><strong>Teruslah belajar, bereksplorasi, dan menemukan hal baru!</strong>
+   <div class="no-print" style="margin-top:18px"><button class="primary" onclick="printArcadeCertificate()">🖨️ CETAK / UNDUH SERTIFIKAT</button></div>
+  </div>
+  <p id="arcadeCertificateHint">Selesaikan ketiga game edukasi untuk membuka sertifikat. Setelah terbuka, kamu dapat mengunduhnya kapan saja.</p>
+ </section>
+</section>
+
+<!-- STANDALONE GAME PLAY: terpisah dari halaman materi -->
+<section class="page" id="gamePlay">
+ <div class="topbar"><div class="logo">🎮 ARENA GAME GENETIKA</div><div class="top-actions"><button class="nav-btn" onclick="openPage('games')">🎮 Daftar Game</button><button class="nav-btn" onclick="openPage('materials')">📚 Materi</button><button class="nav-btn" onclick="openPage('intro')">🏠 Beranda</button></div></div>
+ <div class="map-title"><span class="tag">TANTANGAN INTERAKTIF</span><h2 id="gamePlayTitle">Misi Genetika</h2><p class="subtitle" id="gamePlaySubtitle">Selesaikan tantangan dan buktikan pemahamanmu.</p></div>
+ <div class="card"><div id="gamePlayBox" class="game-box"></div></div>
+ <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0"><button class="secondary" onclick="openPage('games')">← KEMBALI KE PILIHAN GAME</button><button class="primary" onclick="openPage('map')">🗺️ JELAJAHI PETA BERLEVEL</button></div>
+</section>
+
+<!-- MAP -->
+<section class="page" id="map">
+ <div class="topbar">
+  <div class="logo">🗺️ PETA PERJALANAN GENETIKA</div>
+  <div class="top-actions">
+   <button class="nav-btn" onclick="openPage('intro')">🏠 Beranda</button>
+   <button class="nav-btn" onclick="openPage('materials')">📚 Materi</button>
+   <button class="nav-btn" onclick="openPage('games')">🎮 Game Edukasi</button>
+   <button class="nav-btn" onclick="toggleMusic()">🎵 Musik</button>
+  </div>
+ </div>
+
+ <div class="map-title">
+  <span class="tag">SELAMAT DATANG, PENJELAJAH!</span>
+  <h2>JALUR PETUALANGAN MENUJU GENETIC MASTER 🌎</h2>
+  <p class="subtitle">Ikuti rute perjalanan dari titik awal, lewati setiap pos tantangan, kumpulkan bintang, lalu capai garis akhir sebagai Genetic Master!</p>
+ </div>
+
+ <div class="progress-wrap">
+  <strong>🏆 Progres Perjalanan: <span id="progressText">0/4 Pos</span></strong>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <p style="margin-top:8px">⭐ Total bintang: <span id="starTotal">0</span></p>
+ </div>
+
+ <div class="journey-map" aria-label="Jalur perjalanan genetika dari titik mulai sampai garis akhir">
+  <svg class="journey-road" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M95 465 C190 465 175 350 300 350 S430 450 520 300 S680 160 760 235 S850 330 925 95" fill="none" stroke="#d5a85b" stroke-width="28" stroke-linecap="round" stroke-dasharray="2 2" opacity=".35"/>
+    <path d="M95 465 C190 465 175 350 300 350 S430 450 520 300 S680 160 760 235 S850 330 925 95" fill="none" stroke="#fff4cf" stroke-width="7" stroke-linecap="round" stroke-dasharray="16 13"/>
+  </svg>
+  <div class="journey-start"><span>🚩</span><b>TITIK MULAI</b><small>Petualangan dimulai!</small></div>
+  <button class="journey-stop stop-one" onclick="openLevel(1)"><span class="journey-lock" aria-hidden="true">🔒</span><span class="stop-icon">🧬</span><b>POS 1</b><strong>Gerbang Genetika</strong><small>Kenali DNA, gen, dan kromosom</small><em>Mulai perjalanan →</em></button>
+  <button class="journey-stop stop-two" onclick="openLevel(2)"><span class="journey-lock" aria-hidden="true">🔒</span><span class="stop-icon">🌼</span><b>POS 2</b><strong>Jembatan Segregasi</strong><small>Menyeberangi Hukum Mendel I</small><em>Lanjutkan rute →</em></button>
+  <button class="journey-stop stop-three" onclick="openLevel(3)"><span class="journey-lock" aria-hidden="true">🔒</span><span class="stop-icon">🌻</span><b>POS 3</b><strong>Persimpangan Alel</strong><small>Menjelajahi Hukum Mendel II</small><em>Lanjutkan rute →</em></button>
+  <button class="journey-stop stop-four" onclick="openLevel(4)"><span class="journey-lock" aria-hidden="true">🔒</span><span class="stop-icon">🔎</span><b>POS 4</b><strong>Lembah Misteri Gen</strong><small>Memecahkan teka-teki pewarisan</small><em>Jelajahi pos →</em></button>
+  <div class="journey-finish"><span>🏆</span><b>GARIS AKHIR</b><small>Jadilah Genetic Master!</small></div>
+  <div class="journey-sign sign-a">🌳 Hutan Genetika</div><div class="journey-sign sign-b">🌉 Jembatan Alel</div><div class="journey-sign sign-c">🌷 Taman Persilangan</div>
+</div>
+<div class="journey-hint">🧭 Ikuti jalur setapak dari <b>Titik Mulai</b>. Pos 1 terbuka untuk memulai; pos berikutnya akan terbuka setelah materi dan misi pada pos sebelumnya diselesaikan.</div>
+ <div class="card" style="text-align:center;margin-top:20px">
+  <h3>👩🏻‍🔬 Profesor Genia</h3>
+  <p>"Jangan terburu-buru! Pahami setiap materi sebelum menghadapi tantangan berikutnya."</p>
+ </div>
+</section>
+
+<!-- LEVEL 1 -->
+<section class="page" id="level1">
+ <div class="topbar">
+  <div class="logo">🧬 MATERI 1 · WORLD OF GENETICS</div>
+  <div class="top-actions">
+   <button class="nav-btn" onclick="openPage('materials')">📚 Daftar Materi</button>
+   <button class="nav-btn" onclick="openPage('games')">🎮 Game</button>
+   <button class="nav-btn" onclick="openPage('map')">🗺️ Peta</button>
+  </div>
+ </div>
+
+ <div class="lesson-heading">
+  <h2>BAB 1 · PRINSIP DASAR PEWARISAN SIFAT 🌱</h2>
+  <p>Mari mengenal dasar-dasar genetika dan memahami bagaimana sifat dari induk dapat diwariskan kepada keturunannya.</p>
+ </div>
+
+<div class="card visual-explainer chapter-visual-map"><h3>🔬 Peta Visual: Dari DNA hingga Sifat yang Terlihat</h3><p>Informasi genetik tersimpan dalam DNA. Bagian DNA disebut gen, DNA tersusun bersama protein membentuk kromosom, dan kombinasi alel membentuk genotipe yang berperan pada fenotipe.</p><div class="diagram-flow"><div class="diagram-node"><svg viewBox="0 0 100 100" role="img" aria-label="Ilustrasi heliks DNA"><path d="M25 8 C85 28 15 72 75 92 M75 8 C15 28 85 72 25 92" fill="none" stroke="#2477b9" stroke-width="5"/><path d="M34 18L66 18 M24 35L76 35 M24 55L76 55 M34 75L66 75" stroke="#e59a36" stroke-width="4"/></svg><b>DNA</b><small>Penyimpan informasi genetik</small></div><span class="diagram-arrow">→</span><div class="diagram-node"><svg viewBox="0 0 100 100" role="img" aria-label="Ilustrasi gen"><path d="M20 10 C75 30 25 70 80 90 M80 10 C25 30 75 70 20 90" fill="none" stroke="#2477b9" stroke-width="5"/><path d="M35 27L65 27 M31 48L69 48 M35 69L65 69" stroke="#e59a36" stroke-width="5"/><rect x="30" y="40" width="40" height="16" rx="5" fill="#72c58a"/></svg><b>Gen</b><small>Bagian DNA</small></div><span class="diagram-arrow">→</span><div class="diagram-node"><svg viewBox="0 0 100 100" role="img" aria-label="Ilustrasi kromosom"><path d="M25 15 C25 35 48 42 50 50 C52 58 75 65 75 85 M75 15 C75 35 52 42 50 50 C48 58 25 65 25 85" stroke="#9a64c8" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M25 15L75 85 M75 15L25 85" stroke="#e9a34a" stroke-width="3"/></svg><b>Kromosom</b><small>DNA + protein</small></div><span class="diagram-arrow">→</span><div class="diagram-node"><div class="allele-pair"><b>B</b><b>b</b></div><b>Genotipe</b><small>Kombinasi alel</small></div></div><div class="info">Fenotipe adalah sifat yang dapat diamati, misalnya bentuk biji bulat atau keriput. Fenotipe dipengaruhi genotipe dan pada banyak sifat juga dipengaruhi lingkungan.</div></div>
+
+ <div class="lesson-layout">
+  <div class="lesson-menu">
+   <button class="selected" onclick="showTopic(1,0)">01. Pewarisan Sifat</button>
+   <button onclick="showTopic(1,5)">02. Gregor Mendel</button>
+   <button onclick="showTopic(1,1)">03. DNA, Gen, Kromosom</button>
+   <button onclick="showTopic(1,3)">04. Dominan & Resesif</button>
+   <button onclick="showTopic(1,4)">05. Homozigot & Heterozigot</button>
+   <button onclick="showTopic(1,2)">06. Genotipe & Fenotipe</button>
+   <button onclick="showTopic(1,6)">07. Mini Game</button>
+  </div>
+
+  <div class="lesson-content">
+
+   <div class="topic active" id="topic1-0">
+    <div class="card">
+     <h2>🌱 Apa Itu Pewarisan Sifat?</h2>
+     <figure class="lesson-illustration">
+      <svg viewBox="0 0 760 250" role="img" aria-label="Alur pewarisan sifat dari dua induk melalui gamet hingga keturunan">
+       <defs><linearGradient id="heredityA" x1="0" x2="1"><stop stop-color="#91d8b5"/><stop offset="1" stop-color="#43a7d8"/></linearGradient></defs>
+       <rect x="18" y="28" width="170" height="150" rx="22" fill="#e4f6eb" stroke="#83c9a5" stroke-width="3"/><text x="103" y="58" text-anchor="middle" class="diagram-label" font-size="17">INDUK 1</text><circle cx="103" cy="105" r="28" fill="#7fc89d"/><text x="103" y="113" text-anchor="middle" font-size="22" fill="#fff">Aa</text><text x="103" y="158" text-anchor="middle" class="diagram-label" font-size="14">Gamet A / a</text>
+       <rect x="572" y="28" width="170" height="150" rx="22" fill="#e8f2ff" stroke="#8db9e8" stroke-width="3"/><text x="657" y="58" text-anchor="middle" class="diagram-label" font-size="17">INDUK 2</text><circle cx="657" cy="105" r="28" fill="#6ba8df"/><text x="657" y="113" text-anchor="middle" font-size="22" fill="#fff">Aa</text><text x="657" y="158" text-anchor="middle" class="diagram-label" font-size="14">Gamet A / a</text>
+       <path d="M190 105 H300 M460 105 H570" stroke="#5789ba" stroke-width="5" stroke-linecap="round"/><path d="M288 94 L302 105 L288 116 M558 94 L572 105 L558 116" fill="none" stroke="#5789ba" stroke-width="5"/>
+       <rect x="300" y="55" width="160" height="100" rx="20" fill="url(#heredityA)"/><text x="380" y="91" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">FERTILISASI</text><text x="380" y="119" text-anchor="middle" font-size="24" fill="#fff" font-weight="800">A + a</text><text x="380" y="202" text-anchor="middle" class="diagram-label" font-size="17">Keturunan menerima kombinasi alel dari kedua induk</text>
+      </svg><figcaption>Gambar 1. Materi genetik dari kedua induk bergabung saat fertilisasi.</figcaption>
+     </figure>
+     <p>Pewarisan sifat atau hereditas merupakan proses penurunan karakteristik dari induk kepada keturunannya melalui materi genetik. Proses ini menyebabkan anak memiliki beberapa kemiripan dengan orang tuanya, tetapi tidak selalu memiliki seluruh karakteristik yang sama.</p>
+     <div class="two-col">
+      <div class="visual"><span class="big">👨‍👩‍👧</span><strong>Induk dan keturunan</strong><p>Karakteristik dapat diwariskan dari generasi sebelumnya.</p></div>
+      <div class="visual"><span class="big">🌼</span><strong>Variasi sifat</strong><p>Makhluk hidup dapat mempunyai variasi warna, bentuk, dan ukuran.</p></div>
+     </div>
+     <h3>Mengapa pewarisan sifat terjadi?</h3>
+     <p>Karena setiap organisme memiliki informasi genetik yang tersimpan dalam DNA. Informasi tersebut diwariskan melalui sel kelamin saat proses reproduksi seksual.</p>
+     <div class="info"><strong>Contoh:</strong> Tanaman kacang ercis dapat menghasilkan keturunan dengan biji berwarna kuning atau hijau sesuai kombinasi alel yang diwariskan.</div>
+      <h3>Bagaimana sifat diwariskan dari induk ke keturunan?</h3>
+      <p>Pada reproduksi seksual, keturunan menerima materi genetik dari dua induk. Sel kelamin atau gamet membawa satu set kromosom. Ketika fertilisasi terjadi, inti gamet jantan dan betina bergabung sehingga keturunan memperoleh kombinasi materi genetik dari kedua induknya. Inilah salah satu alasan keturunan dapat memiliki kemiripan sekaligus variasi.</p>
+      <p>Sifat yang tampak tidak selalu ditentukan oleh satu gen saja. Ada sifat yang dipengaruhi satu gen, beberapa gen, serta lingkungan. Hukum Mendel menjadi dasar untuk memahami pola pewarisan sifat sederhana, terutama ketika gen memiliki alel dominan dan resesif.</p>
+      <p>Setiap induk dapat menyumbangkan kombinasi alel yang berbeda. Penggabungan gamet secara acak menghasilkan variasi genotipe pada keturunan. Lingkungan, seperti cahaya, nutrisi, suhu, dan kondisi pertumbuhan, juga dapat memengaruhi fenotipe.</p>
+      <div class="green-info"><strong>Kesimpulan:</strong> hereditas menjelaskan kemiripan antargenerasi, sedangkan kombinasi alel dan pengaruh lingkungan membantu menjelaskan variasi antarindividu.</div>
+      <h3>Perbedaan sifat diwariskan dan sifat yang diperoleh</h3>
+      <p>Sifat yang diwariskan berkaitan dengan informasi genetik yang diterima dari induk, misalnya golongan darah pada manusia atau bentuk biji pada kacang ercis. Sementara itu, sifat yang diperoleh selama hidup akibat pengalaman atau lingkungan tidak otomatis diwariskan melalui gen. Contohnya, kemampuan bersepeda diperoleh melalui latihan, bukan diturunkan sebagai gen dari orang tua.</p>
+      <p>Dalam mempelajari hereditas, penting untuk membedakan pengaruh gen dan lingkungan. Tinggi tanaman, misalnya, dipengaruhi faktor genetik sekaligus ketersediaan air, cahaya, unsur hara, dan kondisi tumbuh. Oleh karena itu, fenotipe merupakan hasil ekspresi genotipe dalam lingkungan tertentu.</p>
+    </div>
+   </div>
+
+   <div class="topic" id="topic1-1">
+    <div class="card">
+     <h2>🧬 Mengenal DNA, Gen, dan Kromosom</h2>
+     <p>Informasi pewarisan sifat tersimpan dalam materi genetik yang saling berhubungan.</p>
+     <div class="two-col concept-visual-grid">
+      <div class="visual concept-visual"><img class="concept-photo" src="https://upload.wikimedia.org/wikipedia/commons/9/97/DNA_Double_Helix.png" alt="Model ilmiah struktur heliks ganda DNA" loading="eager"><strong>DNA</strong><p>Molekul berbentuk heliks ganda yang menyimpan informasi genetik organisme.</p><small class="image-credit">Ilustrasi struktur DNA · Wikimedia Commons</small></div>
+      <div class="visual concept-visual"><svg class="concept-svg" viewBox="0 0 320 150" role="img" aria-label="Ilustrasi gen sebagai segmen tertentu pada untaian DNA"><path d="M18 38 C65 5 100 72 148 38 S230 5 302 38 M18 112 C65 79 100 146 148 112 S230 79 302 112" fill="none" stroke="#2878b9" stroke-width="7" stroke-linecap="round"/><path d="M30 30L30 104 M58 22L58 96 M88 28L88 102 M118 42L118 116 M148 38L148 112 M178 25L178 99 M208 15L208 89 M238 20L238 94 M268 30L268 104" stroke="#e5a64d" stroke-width="4"/><rect x="112" y="26" width="90" height="100" rx="12" fill="#59bd88" fill-opacity=".25" stroke="#219565" stroke-width="3" stroke-dasharray="6 4"/><path d="M157 126V143" stroke="#219565" stroke-width="3"/><text x="157" y="148" text-anchor="middle" font-size="12" fill="#1769c2" font-weight="800">GEN</text></svg><strong>Gen</strong><p>Segmen tertentu pada DNA yang membawa informasi untuk menghasilkan produk fungsional.</p><small class="image-credit">Diagram lokasi segmen gen pada DNA</small></div>
+      <div class="visual concept-visual"><svg class="concept-svg" viewBox="0 0 320 150" role="img" aria-label="Ilustrasi kromosom berbentuk X yang tersusun dari DNA dan protein"><path d="M105 20 C115 50 142 65 160 75 C178 85 205 100 215 130 M215 20 C205 50 178 65 160 75 C142 85 115 100 105 130" fill="none" stroke="#8b65c7" stroke-width="23" stroke-linecap="round"/><path d="M105 20 C115 50 142 65 160 75 C178 85 205 100 215 130 M215 20 C205 50 178 65 160 75 C142 85 115 100 105 130" fill="none" stroke="#c5a9f0" stroke-width="7" stroke-linecap="round"/><ellipse cx="160" cy="75" rx="19" ry="13" fill="#f0c36b" stroke="#a8792a" stroke-width="2"/><text x="160" y="146" text-anchor="middle" font-size="13" fill="#1769c2" font-weight="800">KROMOSOM</text></svg><strong>Kromosom</strong><p>Struktur yang mengemas DNA bersama protein dan membawa banyak gen.</p><small class="image-credit">Ilustrasi bentuk kromosom</small></div>
+      <div class="visual concept-visual"><svg class="concept-svg" viewBox="0 0 320 150" role="img" aria-label="Ilustrasi dua kromosom homolog dengan alel B dan b pada lokus yang sama"><path d="M92 18 C100 43 119 60 132 75 C145 90 164 107 172 132 M172 18 C164 43 145 60 132 75 C119 90 100 107 92 132" fill="none" stroke="#3c9d82" stroke-width="15" stroke-linecap="round"/><path d="M215 18 C223 43 242 60 255 75 C268 90 287 107 295 132 M295 18 C287 43 268 60 255 75 C242 90 223 107 215 132" fill="none" stroke="#5d9bd7" stroke-width="15" stroke-linecap="round"/><circle cx="113" cy="56" r="16" fill="#fff" stroke="#26896e" stroke-width="3"/><circle cx="236" cy="56" r="16" fill="#fff" stroke="#347db8" stroke-width="3"/><text x="113" y="62" text-anchor="middle" font-size="17" font-weight="900" fill="#24734a">B</text><text x="236" y="62" text-anchor="middle" font-size="17" font-weight="900" fill="#245d91">b</text><path d="M130 56H219" stroke="#e59a36" stroke-width="2.5" stroke-dasharray="5 4"/><text x="160" y="145" text-anchor="middle" font-size="12" fill="#1769c2" font-weight="800">LOKUS YANG BERSUAIAN</text></svg><strong>Alel</strong><p>Variasi suatu gen pada lokus yang bersesuaian, misalnya B dan b pada kromosom homolog.</p><small class="image-credit">Diagram pasangan alel pada kromosom homolog</small></div>
+     </div>
+     <div class="info">Ingat urutannya: DNA membentuk gen pada bagian tertentu, sedangkan DNA bersama protein tersusun menjadi kromosom.</div>
+     <h3>Bagaimana semuanya berhubungan?</h3>
+     <p>Gen berada pada DNA. DNA tersusun menjadi kromosom. Informasi genetik inilah yang berperan dalam menentukan karakteristik organisme.</p>
+      <h3>Lokasi gen dan pasangan kromosom</h3>
+      <p>Gen menempati posisi tertentu pada kromosom yang disebut lokus. Pada organisme diploid, kromosom umumnya berpasangan sebagai kromosom homolog: satu berasal dari induk betina dan satu dari induk jantan. Alel merupakan variasi dari gen yang menempati lokus bersesuaian pada kromosom homolog.</p>
+      <p>Contohnya, pada lokus yang mengatur bentuk biji dalam model Mendel, alel B dapat mewakili bentuk bulat dan alel b mewakili bentuk keriput. Individu diploid memiliki dua alel untuk lokus tersebut, misalnya BB, Bb, atau bb.</p>
+      <div class="green-info"><strong>Hubungan penting:</strong> kromosom membawa DNA, DNA mengandung gen, dan variasi gen disebut alel. Alel yang diwariskan akan membentuk genotipe keturunan.</div>
+    </div>
+   </div>
+      <div>
+       <img class="mendel-portrait" src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Gregor_Mendel.png" alt="Foto historis Gregor Johann Mendel" loading="eager" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/d/d3/Gregor_Mendel.png'">
+       <div class="mendel-portrait-caption">Potret historis Gregor Johann Mendel. Sumber: Wikimedia Commons, domain publik.</div>
+      </div>
+      <div class="mendel-portrait-copy"><h3>Gregor Johann Mendel (1822–1884)</h3><p><strong>Bapak Genetika</strong></p><p>Mendel adalah ilmuwan dan biarawan Augustinian yang meneliti pola pewarisan sifat melalui percobaan persilangan tanaman kacang ercis (<i>Pisum sativum</i>). Hasil pengamatannya menjadi dasar penting bagi perkembangan ilmu genetika.</p></div>
+     </div>
+     <h3>Mengapa menggunakan kacang ercis?</h3>
+     <ul>
+      <li>Mempunyai sifat yang mudah diamati.</li>
+      <li>Memiliki masa generasi relatif singkat.</li>
+      <li>Menghasilkan banyak keturunan.</li>
+      <li>Dapat melakukan penyerbukan sendiri.</li>
+      <li>Penyerbukan silang dapat dikendalikan.</li>
+     </ul>
+     <h3>Tujuh karakter yang diamati Mendel</h3>
+     <div class="two-col">
+      <div class="visual">🌱<p>Bentuk biji: bulat dan keriput</p></div>
+      <div class="visual">🟡<p>Warna biji: kuning dan hijau</p></div>
+      <div class="visual">🌸<p>Warna bunga: ungu dan putih</p></div>
+      <div class="visual">🫛<p>Bentuk polong: menggembung dan berlekuk</p></div>
+      <div class="visual">🟢<p>Warna polong: hijau dan kuning</p></div>
+      <div class="visual">🌿<p>Letak bunga: aksial dan terminal</p></div>
+      <div class="visual">📏<p>Tinggi batang: tinggi dan pendek</p></div>
+     </div>
+     <h3>Istilah dalam persilangan</h3>
+     <ul>
+      <li><b>P (Parental):</b> generasi induk.</li>
+      <li><b>F1 (Filial 1):</b> keturunan pertama.</li>
+      <li><b>F2 (Filial 2):</b> keturunan kedua.</li>
+     </ul>
+      <h3>Langkah percobaan Mendel</h3>
+      <p>Mendel memilih tanaman galur murni, yaitu tanaman yang jika menyerbuk sendiri menghasilkan keturunan dengan sifat yang sama. Ia kemudian melakukan penyerbukan silang terkontrol pada tanaman dengan sifat kontras. Hasil keturunan F1 diamati, lalu tanaman F1 dibiarkan menyerbuk sendiri untuk menghasilkan F2.</p>
+      <p>Pengamatan jumlah keturunan dalam jumlah besar membantunya melihat pola yang konsisten. Dari pola tersebut Mendel menyimpulkan bahwa sifat diwariskan melalui faktor-faktor berpasangan yang kini kita pahami sebagai gen atau alel.</p>
+      <div class="info"><strong>Catatan ilmiah:</strong> Mendel menggunakan istilah “faktor” pada masanya. Istilah gen dan kromosom berkembang kemudian setelah ilmu genetika semakin maju.</div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic1-6">
+    <div class="card">
+     <h2>🎮 GENETIC DNA DETECTIVE</h2>
+     <p>Uji kemampuanmu mengenali istilah genetika!</p>
+     <div class="game-box" id="game1"></div>
+    </div>
+   </div>
+
+  </div>
+ </div>
+
+ <div class="lesson-footer">
+  <button class="secondary" onclick="openPage('materials')">📚 DAFTAR MATERI</button>
+  <button class="primary" onclick="openMaterial(2)">BAB BERIKUTNYA →</button>
+ </div>
+</section>
+
+<!-- LEVEL 2 -->
+<section class="page" id="level2page">
+ <div class="topbar">
+  <div class="logo">🌼 MATERI 2 · HUKUM MENDEL I</div>
+  <div class="top-actions">
+   <button class="nav-btn" onclick="openPage('materials')">📚 Daftar Materi</button>
+   <button class="nav-btn" onclick="openPage('games')">🎮 Game</button>
+   <button class="nav-btn" onclick="openPage('map')">🗺️ Peta</button>
+  </div>
+ </div>
+
+ <div class="lesson-heading">
+  <h2>BAB 2 · HUKUM SEGREGASI (MENDEL I) 🌼</h2>
+  <p>Temukan bagaimana pasangan alel berpisah saat pembentukan gamet melalui persilangan monohibrid.</p>
+ </div>
+
+<div class="card visual-explainer chapter-visual-map"><h3>🌼 Peta Visual: Hukum Segregasi (Mendel I)</h3><p>Sepasang alel berpisah ketika gamet terbentuk. Setiap gamet hanya membawa satu alel dari pasangan tersebut.</p><div class="segregation-visual"><div class="parent-pair"><div class="gene-card"><b>B</b><small>Induk Bb</small></div><div class="gene-card"><b>b</b><small>Induk Bb</small></div></div><div class="diagram-arrow">↓ saat pembentukan gamet</div><div class="gamete-row"><span>Gamet B</span><span>Gamet b</span></div><div class="diagram-arrow">↓ pembuahan acak</div><div class="punnett-mini"><span>BB</span><span>Bb</span><span>Bb</span><span>bb</span></div><p><b>Hasil contoh Bb × Bb:</b> rasio genotipe 1 BB : 2 Bb : 1 bb dan rasio fenotipe 3 dominan : 1 resesif pada dominansi penuh.</p></div></div>
+ <div class="lesson-layout">
+  <div class="lesson-menu">
+   <button class="selected" onclick="showTopic(2,0)">01. Hukum Mendel I</button>
+   <button onclick="showTopic(2,1)">02. Pembentukan Gamet</button>
+   <button onclick="showTopic(2,2)">03. Persilangan Monohibrid</button>
+   <button onclick="showTopic(2,3)">04. Papan Punnett</button>
+   <button onclick="showTopic(2,4)">05. Mini Game</button>
+  </div>
+
+  <div class="lesson-content">
+
+   <div class="topic active" id="topic2-0">
+    <div class="card">
+     <h2>📖 Apa Itu Hukum Mendel I?</h2>
+     <figure class="lesson-illustration">
+      <svg viewBox="0 0 760 245" role="img" aria-label="Pemisahan pasangan alel B dan b saat pembentukan gamet">
+       <rect x="24" y="45" width="175" height="140" rx="22" fill="#fff0d6" stroke="#e9bd62" stroke-width="3"/><text x="111" y="78" text-anchor="middle" class="diagram-label" font-size="16">SEL INDUK</text><circle cx="111" cy="125" r="35" fill="#f4cc75"/><text x="111" y="134" text-anchor="middle" font-size="25" font-weight="800" fill="#684d17">Bb</text>
+       <path d="M205 115 H300" stroke="#d19b38" stroke-width="5"/><path d="M287 103 L302 115 L287 127" fill="none" stroke="#d19b38" stroke-width="5"/><text x="252" y="93" text-anchor="middle" class="diagram-label" font-size="14">MEIOSIS</text>
+       <path d="M310 115 C360 115 355 65 410 65 M310 115 C360 115 355 165 410 165" stroke="#7b9cc3" stroke-width="4" fill="none"/><circle cx="460" cy="65" r="38" fill="#7ac99d"/><circle cx="460" cy="165" r="38" fill="#7cb3e8"/><text x="460" y="74" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">B</text><text x="460" y="174" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">b</text>
+       <path d="M502 65 H590 M502 165 H590" stroke="#7b9cc3" stroke-width="4"/><rect x="592" y="37" width="145" height="56" rx="16" fill="#e7f7ed"/><rect x="592" y="137" width="145" height="56" rx="16" fill="#e8f2ff"/><text x="664" y="72" text-anchor="middle" class="diagram-label" font-size="16">GAMET B</text><text x="664" y="172" text-anchor="middle" class="diagram-label" font-size="16">GAMET b</text>
+       <text x="380" y="226" text-anchor="middle" class="diagram-label" font-size="15">Satu gamet hanya membawa satu alel dari pasangan tersebut</text>
+      </svg><figcaption>Gambar 2. Alel B dan b berpisah saat meiosis sehingga masuk ke gamet berbeda.</figcaption>
+     </figure>
+     <p>Hukum Mendel I disebut juga Hukum Segregasi. Hukum ini menyatakan bahwa pasangan alel yang mengendalikan suatu sifat akan berpisah ketika pembentukan gamet. Setiap gamet hanya membawa satu alel dari pasangan tersebut.</p>
+     <div class="visual"><span class="big">Bb → B + b</span><strong>Pemisahan Alel</strong><p>Pasangan alel berpisah saat pembentukan gamet.</p></div>
+     <div class="info">Misalnya, individu dengan genotipe Bb menghasilkan dua jenis gamet, yaitu B dan b.</div>
+     <p>Ketika fertilisasi terjadi, gamet dari kedua induk bergabung sehingga terbentuk kombinasi alel baru pada keturunannya.</p>
+      <h3>Makna segregasi dalam pewarisan sifat</h3>
+      <p>Setiap individu diploid memiliki dua alel untuk satu gen. Saat meiosis, kromosom homolog berpisah sehingga kedua alel pada lokus tersebut masuk ke gamet yang berbeda. Akibatnya, satu gamet hanya membawa satu alel dari pasangan itu.</p>
+      <p>Hukum Segregasi dapat diamati pada persilangan monohibrid. Jika individu heterozigot Bb membentuk gamet, peluang gamet B dan b masing-masing ½. Ketika dua gamet bertemu saat fertilisasi, kombinasi alel keturunan dapat diprediksi.</p>
+      <div class="green-info"><strong>Inti Hukum Mendel I:</strong> alel berpasangan pada individu, tetapi berpisah ketika gamet terbentuk. Pasangan alel kembali terbentuk saat fertilisasi.</div>
+      <h3>Contoh perhitungan peluang keturunan</h3>
+      <p>Pada persilangan Bb × Bb, induk pertama dan kedua masing-masing dapat membentuk gamet B dan b. Kombinasi yang mungkin adalah BB, Bb, Bb, dan bb. Dengan demikian, perbandingan genotipe teoretisnya 1 BB : 2 Bb : 1 bb.</p>
+      <p>Jika B menunjukkan dominansi penuh terhadap b, BB dan Bb memiliki fenotipe dominan, sedangkan bb memiliki fenotipe resesif. Perbandingan fenotipe menjadi 3 dominan : 1 resesif. Rasio ini adalah peluang teoretis, bukan jaminan bahwa setiap kelompok kecil keturunan akan selalu tepat sama.</p>
+    </div>
+   </div>
+
+   <div class="topic" id="topic2-1">
+    <div class="card">
+     <h2>🧬 Bagaimana Gamet Terbentuk?</h2>
+     <p>Gamet terbentuk melalui proses meiosis. Pada individu heterozigot Bb, kedua alel akan berpisah sehingga terbentuk gamet yang membawa B atau b.</p>
+     <div class="visual">
+      <span class="big">Bb</span>
+      <h3>Induk heterozigot</h3>
+      <p>↓ Pemisahan alel</p>
+      <div class="gamete-row">
+       <div class="gamete">B</div>
+       <div class="gamete">b</div>
+      </div>
+      <strong>Dua jenis gamet</strong>
+     </div>
+     <p>Apabila pembentukan gamet berlangsung normal, setiap jenis gamet memiliki peluang yang sama dalam contoh persilangan sederhana ini.</p>
+      <h3>Mengapa gamet hanya membawa satu alel?</h3>
+      <p>Sel tubuh organisme diploid memiliki dua set kromosom. Meiosis mengurangi jumlah kromosom menjadi setengah sehingga gamet bersifat haploid. Pada tahap pemisahan kromosom homolog, alel yang berada pada pasangan kromosom tersebut ikut terpisah.</p>
+      <p>Untuk genotipe Bb, setengah gamet diperkirakan membawa B dan setengah lainnya membawa b. Peluang ½ : ½ merupakan peluang teoretis; jumlah gamet yang diamati dalam sampel nyata dapat sedikit berbeda karena faktor kebetulan.</p>
+      <div class="info">Jangan menuliskan gamet sebagai Bb. Gamet dari individu Bb membawa satu alel saja, yaitu B atau b.</div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic2-2">
+    <div class="card">
+     <h2>🌱 Persilangan Monohibrid</h2>
+     <p>Persilangan monohibrid merupakan persilangan yang mengamati satu karakteristik beda antara dua induk.</p>
+     <div class="info">Contoh: B = biji bulat (dominan), b = biji keriput (resesif).</div>
+     <h3>Persilangan generasi P</h3>
+     <div class="visual">
+      <span class="big">BB × bb</span>
+      <strong>Bulat homozigot × Keriput homozigot</strong>
+      <p>Gamet: B × b</p>
+      <h3>F1 = 100% Bb</h3>
+      <p>Seluruh keturunan memiliki biji bulat.</p>
+     </div>
+     <h3>Persilangan F1</h3>
+     <div class="visual">
+      <span class="big">Bb × Bb</span>
+      <strong>Heterozigot × Heterozigot</strong>
+      <p>Gamet: B dan b</p>
+      <h3>F2</h3>
+      <p>BB, Bb, Bb, dan bb.</p>
+     </div>
+     <div class="ratio">
+      <div>1<br><small>BB</small></div>
+      <div>2<br><small>Bb</small></div>
+      <div>1<br><small>bb</small></div>
+      <div>3:1<br><small>Fenotipe</small></div>
+     </div>
+     <p>Rasio genotipe F2 = 1 BB : 2 Bb : 1 bb.</p>
+     <p>Rasio fenotipe F2 = 3 bulat : 1 keriput.</p>
+      <h3>Menafsirkan rasio persilangan</h3>
+      <p>Rasio genotipe 1 : 2 : 1 menunjukkan perbandingan kemungkinan BB, Bb, dan bb. Rasio fenotipe 3 : 1 muncul karena BB dan Bb sama-sama berfenotipe bulat, sedangkan bb berfenotipe keriput.</p>
+      <p>Rasio adalah perkiraan peluang teoretis, bukan jaminan bahwa setiap empat keturunan nyata selalu terdiri atas tepat tiga bulat dan satu keriput. Semakin besar jumlah keturunan yang diamati, hasil umumnya semakin mendekati peluang teoretis.</p>
+      <div class="green-info"><strong>Strategi mengerjakan:</strong> tentukan genotipe induk → tentukan gamet masing-masing → gabungkan gamet pada kotak Punnett → hitung genotipe → kelompokkan menjadi fenotipe.</div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic2-3">
+    <div class="card">
+     <h2>📊 Simulasi Papan Punnett</h2>
+     <p>Perhatikan bagaimana gamet B dan b bergabung.</p>
+     <div class="punnett">
+      <div class="head">×</div>
+      <div class="head">B</div>
+      <div class="head">b</div>
+      <div class="head"> </div>
+      <div class="head"> </div>
+      <div class="head">B</div>
+      <div class="result">BB</div>
+      <div class="result">Bb</div>
+      <div class="head">b</div>
+      <div class="result">Bb</div>
+      <div class="result">bb</div>
+     </div>
+     <div class="info">Dari empat kemungkinan kombinasi, terdapat satu BB, dua Bb, dan satu bb.</div>
+     <button class="primary" onclick="showPunnett()">🔬 Tampilkan Penjelasan</button>
+     <div id="punnettExplain" class="green-info" style="display:none">
+      BB = bulat, Bb = bulat, Bb = bulat, dan bb = keriput. Maka rasio fenotipe adalah 3 : 1.
+     </div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic2-4">
+    <div class="card">
+     <h2>🎮 MONOHYBRID CHALLENGE</h2>
+     <p>Buktikan bahwa kamu memahami Hukum Mendel I!</p>
+     <div class="game-box" id="game2"></div>
+    </div>
+   </div>
+
+  </div>
+ </div>
+ <div class="lesson-footer">
+  <button class="secondary" onclick="openMaterial(1)">← BAB SEBELUMNYA</button>
+  <button class="primary" onclick="openMaterial(3)">BAB BERIKUTNYA →</button>
+ </div>
+</section>
+
+<!-- LEVEL 3 -->
+<section class="page" id="level3page">
+ <div class="topbar">
+  <div class="logo">🌻 MATERI 3 · HUKUM MENDEL II</div>
+  <div class="top-actions">
+   <button class="nav-btn" onclick="openPage('materials')">📚 Daftar Materi</button>
+   <button class="nav-btn" onclick="openPage('games')">🎮 Game</button>
+   <button class="nav-btn" onclick="openPage('map')">🗺️ Peta</button>
+  </div>
+ </div>
+
+ <div class="lesson-heading">
+  <h2>BAB 3 · HUKUM ASORTASI BEBAS (MENDEL II)</h2>
+  <p>Jelajahi persilangan dihibrid dan temukan bagaimana dua pasang alel dapat berasortasi secara bebas.</p>
+ </div>
+
+<div class="card visual-explainer chapter-visual-map"><h3>🌻 Peta Visual: Hukum Asortasi Bebas (Mendel II)</h3><p>Dua pasangan alel dapat memisah dan tersusun secara bebas saat pembentukan gamet, jika gen tidak terpaut dan asumsi Mendel berlaku.</p><div class="segregation-visual"><div class="parent-pair"><div class="gene-card"><b>BBYY</b><small>Bulat-kuning</small></div><div class="gene-card"><b>bbyy</b><small>Keriput-hijau</small></div></div><p class="gamete-explanation">F1 heterozigot BbYy membentuk empat kemungkinan jenis gamet:</p><div class="gamete-row"><span>BY</span><span>By</span><span>bY</span><span>by</span></div><div class="info">Pada persilangan BbYy × BbYy, rasio fenotipe klasik 9 : 3 : 3 : 1 dapat muncul pada dominansi penuh dan asortasi bebas.</div></div></div>
+ <div class="lesson-layout">
+  <div class="lesson-menu">
+   <button class="selected" onclick="showTopic(3,0)">01. Hukum Mendel II</button>
+   <button onclick="showTopic(3,1)">02. Monohibrid & Dihibrid</button>
+   <button onclick="showTopic(3,2)">03. Persilangan Dihibrid</button>
+   <button onclick="showTopic(3,3)">04. Empat Jenis Gamet</button>
+   <button onclick="showTopic(3,4)">05. Papan Punnett 4×4</button>
+   <button onclick="showTopic(3,5)">06. Mini Game</button>
+  </div>
+
+  <div class="lesson-content">
+
+   <div class="topic active" id="topic3-0">
+    <div class="card">
+     <h2>📖 Hukum Mendel II</h2>
+     <figure class="lesson-illustration">
+      <svg viewBox="0 0 760 260" role="img" aria-label="Asortasi bebas dua pasangan alel menghasilkan empat kombinasi gamet">
+       <rect x="265" y="12" width="230" height="58" rx="18" fill="#e9e2ff" stroke="#a18be0" stroke-width="2"/><text x="380" y="49" text-anchor="middle" class="diagram-label" font-size="23">BbYy</text>
+       <path d="M380 70 V103 M380 103 L120 145 M380 103 L300 145 M380 103 L460 145 M380 103 L640 145" stroke="#8a79c8" stroke-width="3" fill="none"/>
+       <g font-size="22" font-weight="800" text-anchor="middle"><rect x="55" y="145" width="130" height="62" rx="18" fill="#dff5e8" stroke="#78c49a" stroke-width="2"/><text x="120" y="184" fill="#246c4c">BY</text><rect x="235" y="145" width="130" height="62" rx="18" fill="#fff0d8" stroke="#e5bd70" stroke-width="2"/><text x="300" y="184" fill="#815a18">By</text><rect x="395" y="145" width="130" height="62" rx="18" fill="#e4f1ff" stroke="#82b5e8" stroke-width="2"/><text x="460" y="184" fill="#245c92">bY</text><rect x="575" y="145" width="130" height="62" rx="18" fill="#ffe8ed" stroke="#e5a1b1" stroke-width="2"/><text x="640" y="184" fill="#93445a">by</text></g>
+       <text x="380" y="242" text-anchor="middle" class="diagram-label" font-size="15">Empat kemungkinan gamet dengan peluang teoretis sama (masing-masing ¼)</text>
+      </svg><figcaption>Gambar 3. Asortasi bebas menghasilkan kombinasi BY, By, bY, dan by.</figcaption>
+     </figure>
+     <p>Hukum Mendel II disebut Hukum Asortasi Bebas. Hukum ini menjelaskan bahwa alel dari gen yang berbeda dapat memisah dan berasortasi secara bebas ketika pembentukan gamet, dengan asumsi gen-gen tersebut tidak terpaut.</p>
+     <div class="visual"><span class="big">BbYy</span><strong>Dua pasang alel</strong><p>Pasangan alel B/b dan Y/y dapat berasortasi secara bebas.</p></div>
+     <div class="info">Hukum Mendel II menjelaskan pewarisan dua atau lebih karakteristik sekaligus dalam kondisi yang memenuhi prinsip asortasi bebas.</div>
+      <h3>Arti asortasi bebas</h3>
+      <p>Ketika gamet terbentuk, pemisahan satu pasangan alel dapat berlangsung secara independen terhadap pemisahan pasangan alel lain. Dengan demikian, kombinasi alel dari dua gen berbeda dapat terbentuk dalam beberapa variasi.</p>
+      <p>Prinsip ini berlaku untuk gen-gen yang tidak terpaut, misalnya berada pada kromosom berbeda atau cukup berjauhan pada kromosom yang sama sehingga perilakunya mendekati asortasi bebas. Gen yang terpaut kuat tidak selalu mengikuti rasio dihibrid klasik.</p>
+      <div class="green-info"><strong>Inti Hukum Mendel II:</strong> alel dari gen berbeda dapat berasortasi secara bebas saat pembentukan gamet jika gen-gen tersebut tidak terpaut.</div>
+      <h3>Menurunkan rasio fenotipe 9 : 3 : 3 : 1</h3>
+      <p>Pada persilangan BbYy × BbYy, setiap induk membentuk gamet BY, By, bY, dan by. Jika kedua gen berasortasi bebas dan dominansi penuh terjadi pada masing-masing lokus, hasil persilangan dapat dikelompokkan menjadi empat fenotipe: bulat-kuning, bulat-hijau, keriput-kuning, dan keriput-hijau.</p>
+      <p>Rasio teoretis keempat fenotipe tersebut adalah 9 : 3 : 3 : 1. Angka 9 menunjukkan keturunan yang memiliki setidaknya satu alel dominan pada kedua lokus (B-Y-). Angka 3, 3, dan 1 menunjukkan kelompok genotipe lain sesuai kombinasi alelnya. Rasio ini digunakan dengan asumsi gen tidak terpaut, fertilisasi acak, dan tidak ada perbedaan daya hidup yang memengaruhi hasil.</p>
+    </div>
+   </div>
+
+   <div class="topic" id="topic3-1">
+    <div class="card">
+     <h2>🔬 Monohibrid dan Dihibrid</h2>
+     <div class="two-col">
+      <div class="visual"><span class="big">BB × bb</span><strong>Monohibrid</strong><p>Mengamati satu sifat beda.</p></div>
+      <div class="visual"><span class="big">BBYY × bbyy</span><strong>Dihibrid</strong><p>Mengamati dua sifat beda.</p></div>
+     </div>
+     <p>Persilangan dihibrid digunakan untuk melihat bagaimana dua karakteristik diwariskan secara bersamaan.</p>
+      <p>Persilangan monohibrid menelusuri satu lokus, misalnya B/b untuk bentuk biji. Persilangan dihibrid menelusuri dua lokus, misalnya B/b untuk bentuk biji dan Y/y untuk warna biji. Karena terdapat dua pasangan alel, kombinasi gamet yang mungkin menjadi lebih banyak.</p>
+      <div class="info">Pada individu BbYy, gamet tidak membawa “Bb” sekaligus “Yy”. Setiap gamet membawa satu alel dari tiap lokus, misalnya BY atau By.</div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic3-2">
+    <div class="card">
+     <h2>🌻 Contoh Persilangan Dihibrid</h2>
+     <p>Misalkan:</p>
+     <ul>
+      <li>B = biji bulat, b = biji keriput.</li>
+      <li>Y = biji kuning, y = biji hijau.</li>
+     </ul>
+     <h3>Generasi P</h3>
+     <div class="visual">
+      <span class="big">BBYY × bbyy</span>
+      <p>Bulat kuning × Keriput hijau</p>
+      <h3>F1 = 100% BbYy</h3>
+      <p>Seluruh F1 memiliki biji bulat kuning.</p>
+     </div>
+     <h3>Persilangan F1 × F1</h3>
+     <div class="visual">
+      <span class="big">BbYy × BbYy</span>
+      <p>Setiap induk menghasilkan empat jenis gamet.</p>
+     </div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic3-3">
+    <div class="card">
+     <h2>🧬 Empat Jenis Gamet</h2>
+     <p>Individu dengan genotipe BbYy dapat menghasilkan empat jenis gamet.</p>
+     <div class="gamete-row">
+      <div class="gamete">BY</div>
+      <div class="gamete">By</div>
+      <div class="gamete">bY</div>
+      <div class="gamete">by</div>
+     </div>
+     <p>Setiap gamet hanya membawa satu alel dari setiap pasangan gen. Karena itu, gamet yang terbentuk merupakan kombinasi satu alel B/b dan satu alel Y/y.</p>
+     <div class="info">Peluang setiap jenis gamet sama, yaitu 25%, apabila kedua gen berasortasi bebas dan tidak ada faktor lain yang memengaruhi.</div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic3-4">
+    <div class="card">
+     <h2>📊 Papan Punnett Dihibrid 4 × 4</h2>
+     <p>Berikut simulasi hasil persilangan BbYy × BbYy.</p>
+     <div id="dihybridTable" style="overflow-x:auto"></div>
+     <div class="info">
+      Rasio fenotipe F2 = 9 bulat kuning : 3 bulat hijau : 3 keriput kuning : 1 keriput hijau.
+     </div>
+     <p>Rasio tersebut berlaku pada persilangan dihibrid klasik dengan dominansi penuh dan asortasi bebas.</p>
+      <h3>Bagaimana rasio 9 : 3 : 3 : 1 diperoleh?</h3>
+      <p>Dalam persilangan BbYy × BbYy, masing-masing induk menghasilkan empat jenis gamet dengan peluang sama: BY, By, bY, dan by. Penggabungan empat jenis gamet dari kedua induk membentuk 16 kemungkinan kombinasi zigot.</p>
+      <p>Setelah 16 kombinasi dikelompokkan berdasarkan fenotipe, diperoleh 9 biji bulat kuning, 3 biji bulat hijau, 3 biji keriput kuning, dan 1 biji keriput hijau. Pengelompokan ini menggunakan asumsi dominansi penuh pada kedua gen.</p>
+      <div class="green-info">Rasio 9 : 3 : 3 : 1 bukan aturan untuk semua persilangan dua sifat. Rasio ini berlaku pada model dihibrid klasik dengan asortasi bebas dan dominansi penuh.</div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic3-5">
+    <div class="card">
+     <h2>🎮 DIHYBRID PUZZLE</h2>
+     <p>Selesaikan tantangan dua sifat sekaligus!</p>
+     <div class="game-box" id="game3"></div>
+    </div>
+   </div>
+
+  </div>
+ </div>
+ <div class="lesson-footer">
+  <button class="secondary" onclick="openMaterial(2)">← BAB SEBELUMNYA</button>
+  <button class="primary" onclick="openMaterial(4)">BAB BERIKUTNYA →</button>
+ </div>
+</section>
+
+<!-- LEVEL 4 -->
+<section class="page" id="level4page">
+ </div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="games">
+ <div class="topbar">
+  <div class="logo">🎮 GAME EDUKASI</div>
+  <div class="top-actions">
+   <button class="nav-btn" onclick="openPage('map')">🏠 Beranda</button>
+   <button class="nav-btn" onclick="openPage('materials')">📚 Materi</button>
+  </div>
+ </div>
+
+ <div class="lesson-heading">
+  <h2>🎮 GENETIC GAME ZONE</h2>
+  <p>Asah kemampuanmu melalui berbagai tantangan genetika!</p>
+ </div>
+
+ <div class="game-grid">
+  <div class="game-card">
+   <div class="game-icon">🧬</div>
+   <h3>GENETIC DNA DETECTIVE</h3>
+   <p>Kenali DNA, gen, kromosom, dan konsep dasar pewarisan sifat.</p>
+   <button class="primary" onclick="openMaterial(1)">MULAI GAME</button>
+  </div>
+  <div class="game-card">
+   <div class="game-icon">🌼</div>
+   <h3>MONOHYBRID CHALLENGE</h3>
+   <p>Latihan memahami persilangan monohibrid dan Hukum Mendel I.</p>
+   <button class="primary" onclick="openMaterial(2)">MULAI GAME</button>
+  </div>
+  <div class="game-card">
+   <div class="game-icon">🌻</div>
+   <h3>DIHYBRID PUZZLE</h3>
+   <p>Uji pemahamanmu tentang persilangan dihibrid dan Hukum Mendel II.</p>
+   <button class="primary" onclick="openMaterial(3)">MULAI GAME</button>
+  </div>
+  <div class="game-card">
+   <div class="game-icon">🔍</div>
+   <h3>GENETIC MYSTERY SOLVER</h3>
+   <p>Pecahkan tantangan tentang interaksi gen dan penyimpangan semu Mendel.</p>
+   <button class="primary" onclick="openMaterial(4)">MULAI GAME</button>
+  </div>
+  <div class="game-card">
+   <div class="game-icon">👑</div>
+   <h3>GENETIC MASTER CHALLENGE</h3>
+   <p>Hadapi tantangan akhir untuk menguji pemahaman seluruh materi.</p>
+   <button class="primary" onclick="openPage('finalboss')">MULAI TANTANGAN</button>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+ <div class="topbar">
+  <div class="logo">ℹ️ TENTANG MEDIA</div>
+  <button class="nav-btn" onclick="openPage('map')">🏠 Beranda</button>
+ </div>
+
+ <div class="card">
+  <h2>🌿 MENDEL'S GENETIC ADVENTURE</h2>
+  <p>Media pembelajaran digital interaktif yang dirancang untuk membantu peserta didik memahami konsep pewarisan sifat melalui penjelasan materi, ilustrasi, simulasi, dan permainan edukatif.</p>
+
+  <div class="about-grid">
+   <div class="about-item">
+    <span>📚</span>
+    <h3>Materi Pembelajaran</h3>
+    <p>Materi disajikan secara bertahap mulai dari konsep dasar genetika hingga pola pewarisan sifat.</p>
+   </div>
+   <div class="about-item">
+    <span>🎮</span>
+    <h3>Game Edukasi</h3>
+    <p>Permainan membantu peserta didik menguji pemahaman setelah mempelajari setiap topik.</p>
+   </div>
+   <div class="about-item">
+    <span>🧬</span>
+    <h3>Visualisasi Genetika</h3>
+    <p>Diagram dan ilustrasi digunakan untuk memperjelas proses pewarisan sifat.</p>
+   </div>
+   <div class="about-item">
+    <span>🏆</span>
+    <h3>Apresiasi Belajar</h3>
+    <p>Peserta didik dapat melihat hasil tantangan dan mencetak sertifikat setelah menyelesaikan misi.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="page" id="level4page">
+ <div class="topbar">
+  <div class="logo">🔍 MATERI 4 · MENDEL'S MYSTERY</div>
+  <div class="top-actions">
+   <button class="nav-btn" onclick="openPage('materials')">📚 Daftar Materi</button>
+   <button class="nav-btn" onclick="openPage('games')">🎮 Game</button>
+   <button class="nav-btn" onclick="openPage('map')">🗺️ Peta</button>
+  </div>
+ </div>
+
+ <div class="lesson-heading">
+  <h2>BAB 4 · PENYIMPANGAN SEMU HUKUM MENDEL 🔮</h2>
+  <p>Ungkap misteri interaksi gen yang menghasilkan pola fenotipe berbeda dari rasio Mendel klasik.</p>
+ </div>
+
+<div class="card visual-explainer chapter-visual-map"><h3>🔍 Peta Visual: Mengapa Rasio Fenotipe Bisa Berbeda?</h3><p>Pada penyimpangan semu, pola interaksi gen mengubah tampilan fenotipe sehingga rasio yang terlihat dapat berbeda dari rasio Mendel sederhana. Alel tetap diwariskan, tetapi hubungan ekspresinya lebih kompleks.</p><div class="pattern-grid"><div class="pattern-item"><span>🌺</span><b>Interaksi gen</b><small>Beberapa gen memengaruhi satu karakter.</small></div><div class="pattern-item"><span>🎨</span><b>Warna muncul</b><small>Ekspresi satu gen dapat dipengaruhi gen lain.</small></div><div class="pattern-item"><span>📊</span><b>Rasio berubah</b><small>Kelompok fenotipe membentuk perbandingan berbeda.</small></div></div><div class="info">Contoh bentuk yang dipelajari: atavisme, kriptomeri, polimeri, epistasis, dan hipostasis. Perhatikan pola persilangan dan hubungan gen pada tiap contoh.</div></div>
+ <div class="lesson-layout">
+  <div class="lesson-menu">
+   <button class="selected" onclick="showTopic(4,0)">01. Pengertian</button>
+   <button onclick="showTopic(4,5)">02. Mini Game</button>
+  </div>
+
+  <div class="lesson-content">
+
+   <div class="topic active" id="topic4-0">
+    <div class="card">
+     <h2>🔍 Penyimpangan Semu Hukum Mendel</h2>
+     <figure class="lesson-illustration">
+      <svg viewBox="0 0 760 230" role="img" aria-label="Dua gen berinteraksi memengaruhi satu sifat">
+       <rect x="35" y="30" width="190" height="150" rx="22" fill="#eef8ff" stroke="#8cbbe1" stroke-width="3"/><text x="130" y="65" text-anchor="middle" class="diagram-label" font-size="17">GEN A</text><circle cx="130" cy="112" r="30" fill="#e88bb5"/><text x="130" y="120" text-anchor="middle" font-size="22" fill="#fff" font-weight="800">A</text>
+       <rect x="535" y="30" width="190" height="150" rx="22" fill="#f4f0ff" stroke="#b4a0e8" stroke-width="3"/><text x="630" y="65" text-anchor="middle" class="diagram-label" font-size="17">GEN B</text><circle cx="630" cy="112" r="30" fill="#8b83d7"/><text x="630" y="120" text-anchor="middle" font-size="22" fill="#fff" font-weight="800">B</text>
+       <path d="M225 105 H320 M440 105 H535" stroke="#8a78bd" stroke-width="4"/><path d="M307 93 L322 105 L307 117 M522 93 L537 105 L522 117" stroke="#8a78bd" stroke-width="4" fill="none"/><rect x="320" y="70" width="120" height="70" rx="18" fill="#fff0f6" stroke="#df9fbd" stroke-width="3"/><text x="380" y="98" text-anchor="middle" class="diagram-label" font-size="14">INTERAKSI</text><text x="380" y="120" text-anchor="middle" class="diagram-label" font-size="14">GEN</text>
+       <text x="380" y="211" text-anchor="middle" class="diagram-label" font-size="15">Kombinasi gen memengaruhi sifat yang tampak</text>
+      </svg><figcaption>Ilustrasi sederhana interaksi dua gen dalam menentukan fenotipe.</figcaption>
+     </figure>
+     <p>Penyimpangan semu Hukum Mendel adalah keadaan ketika interaksi antara dua gen atau lebih menyebabkan rasio fenotipe keturunan berbeda dari rasio Mendel yang biasa dijumpai.</p>
+     <p>Disebut “semu” karena proses pewarisan alel tetap mengikuti prinsip dasar Mendel. Perbedaan muncul pada cara gen-gen tersebut berinteraksi sehingga beberapa genotipe dapat menghasilkan fenotipe yang sama.</p>
+     <div class="info"><strong>Contoh yang perlu dikenali:</strong> atavisme, kriptomeri, polimeri, epistasis, dan hipostasis. Cukup pahami bahwa setiap contoh menunjukkan bentuk interaksi gen yang dapat memengaruhi tampilan sifat.</div>
+     <div class="green-info"><strong>Intinya:</strong> gen tetap diwariskan, tetapi interaksi antargen dapat membuat perbandingan fenotipe berbeda.</div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic4-1">
+    <div class="card">
+     <h2>🐓 1. Atavisme</h2>
+     <p>Atavisme merupakan munculnya kembali suatu karakteristik leluhur karena kombinasi gen tertentu pada keturunannya.</p>
+     <p>Contoh yang sering digunakan dalam pembelajaran genetika adalah variasi bentuk jengger ayam yang melibatkan interaksi dua gen.</p>
+     <div class="two-col">
+      <div class="visual"><span class="big">🐓</span><strong>Jengger walnut</strong><p>R-P-</p></div>
+      <div class="visual"><span class="big">🐔</span><strong>Jengger rose</strong><p>R-pp</p></div>
+      <div class="visual"><span class="big">🐤</span><strong>Jengger pea</strong><p>rrP-</p></div>
+      <div class="visual"><span class="big">🐓</span><strong>Jengger single</strong><p>rrpp</p></div>
+     </div>
+     <div class="info">Pada persilangan dihibrid klasik model jengger ayam, rasio fenotipe F2 adalah 9 : 3 : 3 : 1.</div>
+      <h3>Mengapa empat bentuk jengger dapat muncul?</h3>
+      <p>Bentuk jengger ditentukan oleh kombinasi dua gen, misalnya R/r dan P/p. Kehadiran alel dominan pada kedua lokus (R-P-) menghasilkan jengger walnut. R-pp menghasilkan rose, rrP- menghasilkan pea, sedangkan rrpp menghasilkan single.</p>
+      <p>Ketika individu RrPp disilangkan dengan sesamanya, kombinasi dua pasang alel menghasilkan empat kelompok fenotipe. Contoh ini menunjukkan bahwa dua gen dapat berinteraksi untuk membentuk satu karakteristik yang sama.</p>
+      <div class="green-info">Notasi tanda “-” berarti alel kedua pada lokus tersebut dapat berupa dominan atau resesif, misalnya R- mencakup RR dan Rr.</div>
+      <h3>Langkah menganalisis penyimpangan semu</h3>
+      <p>Pertama, identifikasi jumlah gen yang terlibat dan peran setiap alel. Kedua, tentukan genotipe keturunan dari hasil persilangan. Ketiga, kelompokkan genotipe yang menghasilkan fenotipe sama akibat interaksi gen. Terakhir, hitung jumlah setiap kelompok untuk memperoleh rasio fenotipe.</p>
+      <p>Rasio pada setiap bentuk interaksi tidak boleh dihafalkan tanpa memahami modelnya. Atavisme, kriptomeri, polimeri, epistasis, dan hipostasis memiliki pola interaksi yang berbeda. Selalu perhatikan keterangan alel dan hubungan antargen yang diberikan dalam soal.</p>
+    </div>
+   </div>
+
+   <div class="topic" id="topic4-2">
+    <div class="card">
+     <h2>🌺 2. Kriptomeri</h2>
+     <p>Kriptomeri merupakan interaksi gen ketika suatu gen penghasil sifat tertentu seolah-olah tersembunyi dan baru tampak apabila terdapat gen lain yang mendukung ekspresinya.</p>
+     <p>Salah satu contoh pembelajaran adalah pewarisan warna bunga pada tanaman tertentu melalui interaksi gen penghasil pigmen dan gen pengatur ekspresi pigmen.</p>
+     <div class="visual"><span class="big">🌸 🌺 🌼</span><strong>Ekspresi Warna Bunga</strong><p>Fenotipe ditentukan oleh kombinasi gen yang berinteraksi.</p></div>
+     <div class="info">Contoh model kriptomeri yang sering dipelajari menghasilkan rasio 9 : 3 : 4. Rasio ini bergantung pada model interaksi gen yang digunakan.</div>
+      <h3>Memahami gen yang tersembunyi</h3>
+      <p>Dalam contoh model warna bunga Linaria, satu gen dapat menghasilkan pigmen, sedangkan gen lain memengaruhi kondisi yang memungkinkan pigmen tampak. Jika gen pengatur tertentu berada dalam keadaan homozigot resesif, warna yang seharusnya muncul dapat tertutupi sehingga bunga tampak putih.</p>
+      <p>Karena beberapa genotipe menghasilkan warna yang sama, hasil persilangan dikelompokkan menjadi tiga kelas fenotipe dengan rasio 9 : 3 : 4 pada model yang umum diajarkan. Rasio harus selalu dikaitkan dengan model gen yang sedang digunakan.</p>
+    </div>
+   </div>
+
+   <div class="topic" id="topic4-3">
+    <div class="card">
+     <h2>🌷 3. Polimeri</h2>
+     <p>Polimeri adalah interaksi beberapa gen yang memberikan pengaruh terhadap satu karakteristik yang sama. Pengaruh gen-gen tersebut dapat bersifat kumulatif sehingga semakin banyak alel yang berkontribusi, semakin kuat karakteristik yang tampak.</p>
+     <div class="two-col">
+      <div class="visual"><span class="big">🌷</span><strong>Pengaruh kecil</strong><p>Kontribusi alel lebih sedikit.</p></div>
+      <div class="visual"><span class="big">🌹</span><strong>Pengaruh besar</strong><p>Kontribusi alel lebih banyak.</p></div>
+     </div>
+     <p>Contoh konsep poligenik dapat ditemukan pada variasi warna kulit manusia yang dipengaruhi banyak gen dan juga faktor lingkungan.</p>
+     <div class="info">Dalam model aditif dua pasang gen, rasio fenotipe F2 dapat berupa 1 : 4 : 6 : 4 : 1.</div>
+      <h3>Pengaruh kumulatif beberapa gen</h3>
+      <p>Pada pewarisan poligenik, satu karakteristik dipengaruhi oleh beberapa gen. Jika pengaruh alel bersifat aditif, setiap alel yang berkontribusi dapat menambah tingkat ekspresi sifat. Hasilnya berupa variasi bertingkat, bukan hanya dua kategori yang tegas.</p>
+      <p>Dalam model sederhana dua pasang gen aditif, jumlah alel yang berkontribusi dapat berkisar dari nol sampai empat. Pengelompokan berdasarkan jumlah alel tersebut menghasilkan rasio 1 : 4 : 6 : 4 : 1. Pada sifat nyata, pola dapat lebih kompleks dan dipengaruhi lingkungan.</p>
+      <div class="info">Contoh sifat poligenik pada manusia adalah tinggi badan dan variasi warna kulit. Keduanya dipengaruhi banyak gen serta faktor lingkungan; contoh ini bukan berarti satu rasio sederhana dapat menjelaskan seluruh variasi manusia.</div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic4-4">
+    <div class="card">
+     <h2>🧩 4. Epistasis dan Hipostasis</h2>
+     <p>Epistasis merupakan interaksi ketika suatu gen menutupi atau memengaruhi ekspresi gen lain yang bukan alelnya.</p>
+     <div class="two-col">
+      <div class="visual"><span class="big">👑</span><strong>Gen Epistasis</strong><p>Gen yang menutupi atau memengaruhi ekspresi gen lain.</p></div>
+      <div class="visual"><span class="big">🌱</span><strong>Gen Hipostasis</strong><p>Gen yang ekspresinya dipengaruhi oleh gen epistasis.</p></div>
+     </div>
+     <h3>Jenis pola yang sering dipelajari</h3>
+     <div class="info"><b>Epistasis dominan:</b> salah satu model klasik menghasilkan rasio 12 : 3 : 1.</div>
+     <div class="info"><b>Epistasis resesif:</b> salah satu model klasik menghasilkan rasio 9 : 3 : 4.</div>
+     <p>Rasio tersebut bergantung pada hubungan antargen dan model persilangannya.</p>
+      <h3>Membedakan epistasis dan hipostasis</h3>
+      <p>Gen epistasis adalah gen yang menutupi atau memodifikasi ekspresi gen lain. Gen hipostasis adalah gen yang ekspresinya dipengaruhi atau tertutupi oleh gen epistasis. Istilah ini menjelaskan hubungan dua gen yang berbeda lokus, bukan hubungan alel dalam satu lokus.</p>
+      <p>Beberapa pola yang sering dipelajari yaitu epistasis dominan dengan rasio 12 : 3 : 1 dan epistasis resesif dengan rasio 9 : 3 : 4. Rasio tersebut berasal dari pengelompokan genotipe yang memiliki fenotipe sama akibat interaksi gen.</p>
+      <div class="green-info">Cara menganalisis: kenali gen yang menutupi, tentukan genotipe yang terpengaruh, kemudian kelompokkan 16 kemungkinan hasil persilangan berdasarkan fenotipe.</div>
+    </div>
+   </div>
+
+   <div class="topic" id="topic4-5">
+    <div class="card">
+     <h2>🎮 GENETIC MYSTERY SOLVER</h2>
+     <p>Pecahkan misteri interaksi antargen!</p>
+     <div class="game-box" id="game4"></div>
+    </div>
+   </div>
+
+  </div>
+ </div>
+ <div class="lesson-footer">
+  <button class="secondary" onclick="openMaterial(3)">← BAB SEBELUMNYA</button>
+  <button class="primary" onclick="openPage('games')">🎮 KE GAME EDUKASI →</button>
+ </div>
+</section>
+
+<!-- FINAL BOSS -->
+<!-- FINAL BOSS -->
+<section class="page" id="finalboss">
+ <div class="topbar">
+  <div class="logo">🏆 FINAL BOSS · GENETIC MASTER</div>
+  <button class="nav-btn" onclick="openPage('map')">🏠 Beranda</button>
+ </div>
+
+ <div class="card">
+  <div style="text-align:center">
+   <span style="font-size:80px">👑</span>
+   <h2>GENETIC MASTER CHALLENGE</h2>
+   <p class="subtitle">Saatnya membuktikan bahwa kamu adalah ahli genetika sejati!</p>
+  </div>
+  <div id="finalGame" class="game-box"></div>
+ </div>
+</section>
+
+<!-- RESULT -->
+<section class="page" id="result">
+ <div class="topbar">
+  <div class="logo">🏆 HASIL PETUALANGAN</div>
+  <button class="nav-btn" onclick="openPage('map')">🏠 Beranda</button>
+ </div>
+
+ <div class="card" style="text-align:center">
+  <span style="font-size:100px">🏆</span>
+  <h1 style="color:#2479d2">CONGRATULATIONS!</h1>
+  <h2>GENETIC MASTER!</h2>
+  <p class="subtitle">Kamu telah menyelesaikan petualangan genetika!</p>
+  <div class="ratio">
+   <div><span id="finalScore">0</span><br><small>Skor</small></div>
+   <div><span id="finalStars">0</span><br><small>Bintang</small></div>
+   <div><span id="finalCorrect">0</span><br><small>Benar</small></div>
+   <div><span id="finalWrong">0</span><br><small>Salah</small></div>
+  </div>
+  <div class="certificate">
+   <div class="medal">🥇</div>
+   <h2>SERTIFIKAT PENGHARGAAN</h2>
+   <p>Diberikan kepada:</p>
+   <input id="playerName" placeholder="Masukkan nama peserta didik"
+    style="padding:12px;border:2px solid #e5c875;border-radius:12px;width:100%;max-width:350px;text-align:center;font-size:16px">
+   <h3 style="margin:15px">GENETIC MASTER</h3>
+   <p>Telah menyelesaikan seluruh misi pembelajaran MENDEL'S GENETIC ADVENTURE.</p>
+   <strong>🌟 Teruslah menjadi penjelajah ilmu pengetahuan!</strong>
+   <br><br>
+   <button class="primary" onclick="printCertificate()">🖨️ CETAK SERTIFIKAT</button>
+  </div>
+  <button class="secondary" onclick="openPage('map')">KEMBALI KE PETA</button>
+ </div>
+</section>
+
+<div class="footer">🧬 MENDEL'S GENETIC ADVENTURE · Media Pembelajaran IPA Kelas IX</div>
+
+</div>
+<button class="music-float" id="musicFloat" type="button" onclick="toggleMusic()" aria-label="Nyalakan atau matikan musik">♫ Musik: <span id="musicStatus">SIAP</span></button>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <div style="font-size:65px" id="modalIcon">⭐</div>
+  <h2 id="modalTitle">Hebat!</h2>
+  <p id="modalText"></p>
+  <button class="primary" onclick="closeModal()">LANJUTKAN</button>
+ </div>
+</div>
+
+<script>
+/* NAVIGASI */
+
+const pages=['intro','guide','objectives','materials','games','gamePlay','map','level1','level2page','level3page','level4page','finalboss','result'];
+
+function openPage(id){
+ const target=document.getElementById(id);
+ if(!target){console.error('Halaman tidak ditemukan:',id);return;}
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ target.classList.add('active');
+ if(id==='games' && typeof backToArcadeMenu==='function') backToArcadeMenu();
+ window.scrollTo({top:0,behavior:'auto'});
+ if(id==='map') updateProgress();
+ if(musicUnlocked && musicOn && audioCtx && audioCtx.state==='suspended')audioCtx.resume();
+}
+
+function startAdventure(){
+ activateExperience();
+ openPage('objectives');
+}
+
+function openLevel(n){
+ if(n>1 && !completed.includes(n-1)){
+  showModal('🔒','Pos '+n+' Masih Terkunci','Selesaikan materi dan misi pada Pos '+(n-1)+' terlebih dahulu untuk membuka jalur berikutnya.');
+  return;
+ }
+ const pageId='level'+n+(n===1?'':'page');
+ if(!document.getElementById(pageId)){console.error('Bab tidak ditemukan:',pageId);return;}
+ openPage(pageId);
+ showTopic(n,0);
+}
+
+// Materi terbuka bebas; tidak bergantung pada progres permainan.
+function openMaterial(n){
+ const pageId='level'+n+(n===1?'':'page');
+ if(!document.getElementById(pageId)){console.error('Materi tidak ditemukan:',pageId);return;}
+ openPage(pageId);
+ showTopic(n,0);
+}
+
+// Menu game mengarahkan langsung ke tantangan pada masing-masing bab.
+let activeAdventureGame=1;
+let adventureDisplay='embedded';
+let currentAdventureDestination='hub';
+
+function openGame(n){
+ if(![1,2,3].includes(n)){console.warn('Game ini tidak tersedia:',n);return;}
+ activeAdventureGame=n;
+ adventureDisplay='standalone';
+ currentAdventureDestination='standalone';
+ const titles={1:'GENETIC DNA DETECTIVE',2:'MONOHYBRID GARDEN RESCUE',3:'DIHYBRID FARM CHALLENGE'};
+ const subtitles={1:'Jadilah detektif: pecahkan petunjuk genetik dan kelompokkan bukti pewarisan sifat.',2:'Atur penyerbukan, pisahkan alel, susun kotak Punnett, dan prediksi keturunan.',3:'Rancang persilangan dua sifat, temukan kombinasi gamet, dan analisis hasil keturunan.'};
+ openPage('gamePlay');
+ document.getElementById('gamePlayTitle').textContent=titles[n];
+ document.getElementById('gamePlaySubtitle').textContent=subtitles[n];
+ const gameBox=document.getElementById('gamePlayBox');
+ if(!gameBox){console.error('Wadah permainan gamePlayBox tidak ditemukan.');return;}
+ renderAdventureGame(n, 'standalone');
+ if(!gameBox.innerHTML.trim()){
+   gameBox.innerHTML='<div class="feedback show">Permainan belum berhasil dimuat. Muat ulang halaman lalu pilih game kembali.</div>';
+   console.error('Konten game kosong setelah render:',n);
+ }
+}
+
+/* GENETIC ARCADE: permainan utama terpisah dari mini game dalam materi */
+const arcadeResults={1:null,2:null,3:null};
+
+function goToArcadeCertificate(){
+ const done=Object.values(arcadeResults).filter(Boolean).length;
+ openPage('games');
+ if(done===3){
+  const area=document.getElementById('arcadeCertificateArea');
+  if(area){area.style.display='block';setTimeout(()=>area.scrollIntoView({behavior:'smooth',block:'center'}),80);}
+ }else{
+  const status=document.getElementById('arcadeCertificateStatus');
+  if(status)status.textContent='Sertifikat belum tersedia. Kamu sudah menyelesaikan '+done+'/3 game. Selesaikan semua game edukasi terlebih dahulu, lalu kamu bebas mengunduh sertifikat saat nilaimu sudah sesuai harapan.';
+  alert('Sertifikat akan terbuka setelah ketiga game edukasi selesai. Progres saat ini: '+done+'/3 game.');
+ }
+}
+
+function recordArcadeResult(id,score,max,correct,wrong){
+ arcadeResults[id]={score,max,correct,wrong};
+ const done=Object.values(arcadeResults).filter(Boolean);
+ const status=document.getElementById('arcadeCertificateStatus');
+ if(status)status.textContent='Progres game: '+done.length+'/3 selesai. '+(done.length===3?'Sertifikat sudah tersedia! Kamu dapat mengunduhnya kapan pun setelah merasa nilaimu cukup.':'Selesaikan semua game untuk membuka sertifikat.');
+ if(done.length===3){
+  const sum=done.reduce((a,x)=>a+x.score,0),right=done.reduce((a,x)=>a+x.correct,0),wrongN=done.reduce((a,x)=>a+x.wrong,0);
+  const area=document.getElementById('arcadeCertificateArea');if(area)area.style.display='block';
+  document.getElementById('arcadeFinalScore').textContent=sum+' / '+done.reduce((a,x)=>a+x.max,0);
+  document.getElementById('arcadeFinalCorrect').textContent=right;document.getElementById('arcadeFinalWrong').textContent=wrongN;document.getElementById('arcadeFinalGames').textContent='3/3';
+  const d=new Date();document.getElementById('arcadeCertificateDate').textContent='Tanggal penyelesaian: '+d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('arcadeCertificateHint').textContent='🎉 Semua game selesai! Periksa akumulasi nilaimu. Jika sudah sesuai harapan, tuliskan nama lalu pilih CETAK / SIMPAN PDF.';
+ }
+}
+
+function printArcadeCertificate(){
+ const name=document.getElementById('arcadePlayerName').value.trim();
+ if(!name){alert('Tuliskan nama terlebih dahulu sebelum mencetak sertifikat.');return;}
+ const h=document.querySelector('#arcadeCertificate h2');
+ const old=document.getElementById('arcadeCertificateRecipient');
+ if(old)old.remove();
+ const input=document.getElementById('arcadePlayerName');
+ const recipient=document.createElement('h2');
+ recipient.id='arcadeCertificateRecipient';
+ recipient.textContent=name;
+ recipient.style.cssText='font-size:27px;color:#214c70;margin:12px auto;border-bottom:2px solid #c8a84e;max-width:520px;padding:8px';
+ input.insertAdjacentElement('afterend',recipient);
+ input.style.display='none';
+ window.print();
+ input.style.display='inline-block';
+}
+
+const arcadeMemoryPairs=[
+ ['🧬','DNA'],['🧫','KROMOSOM'],['🔤','GEN'],['🌼','FENOTIPE'],['🅱️','ALEL'],['🟡','DOMINAN']
+];
+
+let arcadeMemoryState={cards:[],opened:[],matched:[],moves:0,locked:false,wrong:0};
+let arcadeSortState={placed:{},score:0};
+let arcadeMysteryStep=0,arcadeMysteryScore=0;
+
+function getArcadeBox(){return document.getElementById('arcadeGameBox');}
+
+function backToArcadeMenu(){
+ const panel=document.getElementById('arcadePlayInline');
+ const choices=document.querySelector('#games .game-choice-grid');
+ const mapLink=document.getElementById('gamesMapLink');
+ if(panel)panel.style.display='none';
+ if(choices)choices.style.display='grid';
+ if(mapLink)mapLink.style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function launchArcade(mode){
+ if(![1,2,3].includes(mode))return;
+ const titles={1:'🧩 GENE MEMORY MATCH',2:'🌼 MENDEL’S GARDEN SORT',3:'🔎 GENETIC FAMILY MYSTERY'};
+ const subtitles={1:'Buka dua kartu setiap giliran. Cocokkan gambar dengan istilah, lalu lihat hasil BENAR atau SALAH.',2:'Kelompokkan gambar biji ercis ke keranjang yang tepat. Periksa hasil setiap kartu untuk melihat BENAR atau SALAH.',3:'Pecahkan kasus pewarisan sifat. Setiap jawaban menampilkan hasil BENAR atau SALAH dan pembahasannya.'};
+ activeAdventureGame=mode;
+ const panel=document.getElementById('arcadePlayInline');
+ const choices=document.querySelector('#games .game-choice-grid');
+ const mapLink=document.getElementById('gamesMapLink');
+ const title=document.getElementById('arcadeGameTitle');
+ const subtitle=document.getElementById('arcadeGameSubtitle');
+ const box=getArcadeBox();
+ if(!panel||!choices||!title||!subtitle||!box){console.error('Area Game Edukasi belum lengkap.');return;}
+ choices.style.display='none';
+ if(mapLink)mapLink.style.display='none';
+ panel.style.display='block';
+ title.textContent=titles[mode];
+ subtitle.textContent=subtitles[mode];
+ box.innerHTML='';
+ if(mode===1)renderArcadeMemory(); else if(mode===2)renderArcadeSort(); else renderArcadeMystery();
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderArcadeMemory(){
+ const box=getArcadeBox();
+ arcadeMemoryState={cards:[...arcadeMemoryPairs,...arcadeMemoryPairs].map((p,i)=>({id:i,pair:p[1],face:p[0]})).sort(()=>Math.random()-.5),opened:[],matched:[],moves:0,locked:false,wrong:0};
+ box.innerHTML=`<div class="game-hero-art"><div class="hero-object">🧠</div><div class="hero-object">🧬</div><div class="hero-object">✨</div><div class="game-hero-caption">MEMORY LAB · TEMUKAN 6 PASANGAN</div></div><div class="game-question">Buka dua kartu setiap giliran. Cocokkan gambar dengan istilah yang mewakilinya. Selesaikan semua pasangan dengan jumlah langkah sesedikit mungkin.</div><div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-weight:900;margin:12px 0"><span>Langkah: <b id="memoryMoves">0</b></span><span>Pasangan ditemukan: <b id="memoryPairs">0/6</b></span></div><div id="memoryGrid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">${arcadeMemoryState.cards.map(c=>`<button type="button" class="visual" data-memory="${c.id}" onclick="flipMemoryCard(${c.id})" style="min-height:112px;border:2px solid #a9c6eb;background:linear-gradient(145deg,#eaf5ff,#f3eaff);box-shadow:0 7px 0 #9bb4d4;border-radius:18px;font-size:30px"><span>❔</span><small style="display:block;font-size:10px">KARTU RAHASIA</small></button>`).join('')}</div><div id="memoryFeedback" class="feedback show" style="display:block;margin-top:14px;background:#eaf4ff;color:#203c61;border:2px solid #a9c9ef;font-weight:800">🎯 Ayo temukan semua pasangan! Setiap dua kartu yang dibuka akan diperiksa.</div><button class="secondary" onclick="renderArcadeMemory()" style="margin-top:12px">🔄 Acak dan mulai ulang</button>`;
+}
+
+function flipMemoryCard(id){
+ const st=arcadeMemoryState;if(st.locked||st.opened.includes(id)||st.matched.includes(id))return;
+ st.opened.push(id);const c=st.cards.find(x=>x.id===id),el=document.querySelector(`[data-memory="${id}"]`);
+ if(el){el.innerHTML=`<span style="font-size:30px">${c.face}</span><strong style="display:block;font-size:13px">${c.pair}</strong>`;el.style.background='linear-gradient(145deg,#fff4d8,#e4f8e9)';}
+ if(st.opened.length===2){st.moves++;document.getElementById('memoryMoves').textContent=st.moves;const [a,b]=st.opened.map(x=>st.cards.find(c=>c.id===x));
+  if(a.pair===b.pair){st.matched.push(a.id,b.id);st.opened=[];document.getElementById('memoryPairs').textContent=(st.matched.length/2)+'/6';document.getElementById('memoryFeedback').className='feedback show';document.getElementById('memoryFeedback').style.cssText='display:block;margin-top:14px;background:#dcfce9;color:#14532d;border:2px solid #4ade80;font-weight:900';document.getElementById('memoryFeedback').innerHTML='✅ BENAR! Pasangan cocok: '+a.pair+'.';if(st.matched.length===12){document.getElementById('memoryFeedback').innerHTML='🏆 <b>BENAR! Semua pasangan ditemukan.</b> Total langkahmu: '+st.moves+'.';recordArcadeResult(1,600,600,6,st.wrong);}}
+  else{st.wrong++;st.locked=true;document.getElementById('memoryFeedback').className='feedback show';document.getElementById('memoryFeedback').style.cssText='display:block;margin-top:14px;background:#ffe7e7;color:#7f1d1d;border:2px solid #f87171;font-weight:900';document.getElementById('memoryFeedback').innerHTML='❌ SALAH! Kedua kartu belum cocok. Ingat posisinya dan coba lagi.';setTimeout(()=>{st.opened.forEach(x=>{const e=document.querySelector(`[data-memory="${x}"]`);if(e){e.innerHTML='<span>❔</span><small style="display:block;font-size:10px">KARTU RAHASIA</small>';e.style.background='linear-gradient(145deg,#eaf5ff,#f3eaff)';}});st.opened=[];st.locked=false;},850);}
+ }
+}
+
+const gardenCards=[
+ {id:0,emoji:'🟡',name:'Biji bulat kuning',bin:'bulat'}, {id:1,emoji:'🟢',name:'Biji bulat hijau',bin:'bulat'},
+ {id:2,emoji:'🟠',name:'Biji keriput kuning',bin:'keriput'}, {id:3,emoji:'🟢〰️',name:'Biji keriput hijau',bin:'keriput'},
+ {id:4,emoji:'🟡',name:'Biji bulat',bin:'bulat'}, {id:5,emoji:'🟢〰️',name:'Biji keriput',bin:'keriput'}
+];
+
+function renderArcadeSort(){
+ arcadeSortState={placed:{},score:0};const box=getArcadeBox();
+ box.innerHTML=`<div class="game-hero-art"><div class="hero-object">🌱</div><div class="hero-object">🫛</div><div class="hero-object">🌼</div><div class="game-hero-caption">MENDEL’S GARDEN · SORTIR HASIL PENGAMATAN</div></div><div class="game-question">Mendel mengamati variasi bentuk biji ercis. Kelompokkan kartu berdasarkan <b>bentuk biji</b>: bulat atau keriput. Warna bukan dasar pengelompokan pada tantangan ini.</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:16px 0">${gardenCards.map(c=>`<button type="button" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${c.id}')" onclick="chooseGardenCard(${c.id})" id="gardenCard${c.id}" class="visual" style="min-height:112px;border:2px solid #9fc8e8;cursor:grab"><span style="font-size:32px;display:block">${c.emoji}</span><b>${c.name}</b><small style="display:block">SERET / KLIK KARTU</small></button>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="visual" ondragover="event.preventDefault()" ondrop="dropGardenCard(event,'bulat')" onclick="placeChosenGarden('bulat')" style="border:3px dashed #68b98b;min-height:130px;background:#e9f8ee"><span style="font-size:32px">🟡</span><h3>KERANJANG BIJI BULAT</h3><div id="gardenBulat">Belum ada kartu</div></div><div class="visual" ondragover="event.preventDefault()" ondrop="dropGardenCard(event,'keriput')" onclick="placeChosenGarden('keriput')" style="border:3px dashed #d99b62;min-height:130px;background:#fff2e5"><span style="font-size:32px">🟠</span><h3>KERANJANG BIJI KERIPUT</h3><div id="gardenKeriput">Belum ada kartu</div></div></div><div id="gardenFeedback" class="feedback show" style="display:block;margin-top:14px;background:#eaf4ff;color:#203c61;border:2px solid #a9c9ef;font-weight:800">Pilih kartu lalu klik keranjang, atau seret kartu ke keranjang. Setelah semua dipindahkan, tekan PERIKSA KELOMPOK untuk melihat BENAR/SALAH.</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="primary" onclick="checkGardenSort()">PERIKSA KELOMPOK</button><button class="secondary" onclick="renderArcadeSort()">ULANGI</button></div>`;
+}
+let chosenGardenCard=null;
+function chooseGardenCard(id){chosenGardenCard=id;document.getElementById('gardenFeedback').textContent='Kartu dipilih: '+gardenCards[id].name+'. Sekarang pilih keranjang yang sesuai.';}
+function placeChosenGarden(bin){if(chosenGardenCard===null)return;placeGarden(chosenGardenCard,bin);chosenGardenCard=null;}
+function dropGardenCard(e,bin){e.preventDefault();const id=Number(e.dataTransfer.getData('text/plain'));placeGarden(id,bin);}
+function placeGarden(id,bin){if(arcadeSortState.placed[id])return;arcadeSortState.placed[id]=bin;const card=document.getElementById('gardenCard'+id);if(card){card.disabled=true;card.style.opacity='.35';card.style.transform='scale(.94)';}const target=document.getElementById(bin==='bulat'?'gardenBulat':'gardenKeriput');target.innerHTML+=`<span style="display:inline-block;margin:4px;padding:7px;background:white;border-radius:10px">${gardenCards[id].emoji} ${gardenCards[id].name}</span>`;}
+function checkGardenSort(){
+ const count=Object.keys(arcadeSortState.placed).length;
+ const fb=document.getElementById('gardenFeedback');
+ if(count<gardenCards.length){fb.className='feedback show';fb.style.cssText='display:block;background:#fff4d6;color:#713f12;border:2px solid #f2c66d;font-weight:900';fb.innerHTML='⚠️ BELUM LENGKAP! Masih ada '+(gardenCards.length-count)+' kartu yang belum ditempatkan.';return;}
+ const correct=gardenCards.filter(c=>arcadeSortState.placed[c.id]===c.bin).length;
+ arcadeSortState.score=correct*100;
+ recordArcadeResult(2,arcadeSortState.score,gardenCards.length*100,correct,gardenCards.length-correct);
+ const details=gardenCards.map(c=>{const ok=arcadeSortState.placed[c.id]===c.bin;const chosen=arcadeSortState.placed[c.id]==='bulat'?'keranjang bulat':'keranjang keriput';const right=c.bin==='bulat'?'keranjang bulat':'keranjang keriput';return `<div style="display:flex;align-items:center;gap:10px;padding:10px;margin:7px 0;border-radius:13px;background:${ok?'#dcfce9':'#ffe7e7'};color:${ok?'#14532d':'#7f1d1d'};border:2px solid ${ok?'#4ade80':'#f87171'};font-weight:800"><span style="font-size:25px">${c.emoji}</span><span style="flex:1">${c.name}<small style="display:block">Pilihanmu: ${chosen}${ok?'':' · Seharusnya: '+right}</small></span><strong>${ok?'✅ BENAR':'❌ SALAH'}</strong></div>`;}).join('');
+ fb.className='feedback show';fb.style.cssText='display:block;background:#f5f8ff;color:#203c61;border:2px solid #a9c9ef;font-weight:800';
+ fb.innerHTML=`<h3 style="color:#203c61;margin:0 0 8px">HASIL PEMERIKSAAN</h3><p style="font-size:20px;color:#203c61">Skor: <b>${arcadeSortState.score}/${gardenCards.length*100}</b> · ${correct} benar · ${gardenCards.length-correct} salah</p>${details}<p style="color:#203c61">${correct===gardenCards.length?'🏆 Sempurna! Semua biji berhasil dikelompokkan.':'Pelajari kembali perbedaan biji bulat dan keriput, lalu tekan ULANGI untuk mencoba lagi.'}</p>`;
+}
+const mysteryCases=[
+ {title:'Kasus 1 · Bunga di taman',story:'Pada tanaman contoh, alel P menghasilkan bunga ungu dan dominan terhadap alel p yang menghasilkan bunga putih. Jika induk Pp disilangkan dengan pp, sifat bunga apa saja yang mungkin muncul?',choices:['Semua bunga ungu','Bunga ungu dan putih','Semua bunga putih'],answer:1,why:'Pp × pp menghasilkan keturunan Pp dan pp dengan peluang sama. Karena P dominan, Pp berwarna ungu dan pp berwarna putih.'},
+ {title:'Kasus 2 · Biji misterius',story:'Bentuk biji bulat (B) dominan terhadap keriput (b). Sebuah tanaman memiliki genotipe bb. Bagaimana fenotipe bijinya?',choices:['Bulat','Keriput','Bulat dan keriput sekaligus'],answer:1,why:'Genotipe bb bersifat homozigot resesif sehingga fenotipenya keriput.'},
+ {title:'Kasus 3 · Catatan laboratorium',story:'Dua induk heterozigot (Bb × Bb) disilangkan. Berapa peluang keturunan bergenotipe bb?',choices:['25%','50%','75%'],answer:0,why:'Persilangan Bb × Bb menghasilkan BB, Bb, Bb, dan bb. Satu dari empat kemungkinan adalah bb atau 25%.'}
+];
+function renderArcadeMystery(){arcadeMysteryStep=0;arcadeMysteryScore=0;showArcadeMysteryCase();}
+function showArcadeMysteryCase(){const box=getArcadeBox();if(arcadeMysteryStep>=mysteryCases.length){recordArcadeResult(3,arcadeMysteryScore,mysteryCases.length*100,arcadeMysteryScore/100,mysteryCases.length-(arcadeMysteryScore/100));box.innerHTML=`<div class="game-hero-art"><div class="hero-object">🏆</div><div class="hero-object">🔎</div><div class="hero-object">🧬</div><div class="game-hero-caption">KASUS SELESAI · DETEKTIF GENETIKA</div></div><h2>Semua kasus berhasil diperiksa!</h2><p class="game-question">Skor akhir: <b>${arcadeMysteryScore}/${mysteryCases.length*100}</b></p><p>Kamu sudah menggunakan petunjuk genotipe dan dominansi untuk menjelaskan kemungkinan fenotipe keturunan.</p><button class="primary" onclick="renderArcadeMystery()">🔄 MAIN LAGI</button>`;return;}
+ const c=mysteryCases[arcadeMysteryStep];box.innerHTML=`<div class="game-hero-art"><div class="hero-object">🕵️</div><div class="hero-object">🌼</div><div class="hero-object">📜</div><div class="game-hero-caption">BERKAS KASUS ${arcadeMysteryStep+1} DARI ${mysteryCases.length}</div></div><div class="progress-bar"><div class="progress-fill" style="width:${arcadeMysteryStep/mysteryCases.length*100}%"></div></div><h3>${c.title}</h3><div class="game-question">${c.story}</div><div style="display:grid;gap:10px;margin:15px 0">${c.choices.map((x,i)=>`<button class="visual" style="text-align:left;border:2px solid #b7cbea;padding:16px" onclick="answerArcadeMystery(${i})">${['🅰️','🅱️','🆎'][i]} ${x}</button>`).join('')}</div><div id="mysteryFeedback" class="feedback show" style="display:block;background:#eaf4ff;color:#203c61;border:2px solid #a9c9ef;font-weight:800">Pilih jawabanmu. Hasil BENAR atau SALAH akan muncul di sini.</div>`;
+}
+function answerArcadeMystery(choice){const c=mysteryCases[arcadeMysteryStep],fb=document.getElementById('mysteryFeedback');if(!fb||fb.dataset.done==='1')return;fb.dataset.done='1';const ok=choice===c.answer;if(ok)arcadeMysteryScore+=100;fb.className='feedback show';fb.style.cssText='display:block;padding:16px;border-radius:16px;background:'+(ok?'#dcfce9':'#ffe7e7')+';color:'+(ok?'#14532d':'#7f1d1d')+';border:2px solid '+(ok?'#4ade80':'#f87171')+';font-weight:800';fb.innerHTML=`${ok?'✅ <b>BENAR! +100 poin.</b>':'❌ <b>SALAH! Belum mendapat poin.</b>'}<p style="color:inherit">${c.why}</p><button class="primary" onclick="arcadeMysteryStep++;showArcadeMysteryCase()">${arcadeMysteryStep===mysteryCases.length-1?'LIHAT HASIL AKHIR':'KASUS BERIKUTNYA →'}</button>`;}
+
+/* AUDIO MEDIA: langsung mencoba musik dan sambutan saat halaman dibuka */
+let welcomeSpoken=false;
+let welcomeQueued=false;
+let musicOn=false;
+let musicUnlocked=false;
+const bgMusic=()=>document.getElementById('backgroundMusic');
+
+function setMusicStatus(){
+ const label=musicOn?'MENYALA':'MATI';
+ document.querySelectorAll('#musicStatus').forEach(el=>el.textContent=label);
+ const button=document.getElementById('musicFloat');
+ if(button)button.setAttribute('aria-label',musicOn?'Matikan musik latar':'Nyalakan musik latar');
+}
+
+function speakWelcome(){
+ if(welcomeSpoken||welcomeQueued||!('speechSynthesis' in window))return;
+ welcomeQueued=true;
+ try{
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance('Halo, penjelajah genetika! Selamat datang di Mendel’s Genetic Adventure. Bersama Profesor Genia, mari mengikuti jejak Gregor Mendel melalui eksperimen tanaman ercis. Kenali alel dominan dan resesif, pelajari Hukum Segregasi atau Mendel Satu dan Hukum Asortasi Bebas atau Mendel Dua, lalu pecahkan tantangan persilangan monohibrid dan dihibrid. Siapkan dirimu untuk petualangan genetika!');
+  utterance.lang='id-ID';
+  utterance.rate=0.96;
+  utterance.pitch=1.03;
+  utterance.volume=1;
+  utterance.onstart=()=>{welcomeSpoken=true;welcomeQueued=false;};
+  utterance.onend=()=>{welcomeSpoken=true;welcomeQueued=false;};
+  utterance.onerror=()=>{welcomeQueued=false;};
+  window.speechSynthesis.speak(utterance);
+ }catch(e){welcomeQueued=false;console.warn('Sambutan suara tidak tersedia:',e);}
+}
+
+function startBackgroundMusic(){
+ const audio=bgMusic();
+ if(!audio)return;
+ audio.loop=true;
+ audio.volume=0.30;
+ audio.muted=false;
+ const attempt=audio.play();
+ if(attempt&&attempt.then){
+  attempt.then(()=>{
+   musicOn=true;
+   musicUnlocked=true;
+   setMusicStatus();
+  }).catch(()=>{
+   musicOn=false;
+   setMusicStatus();
+  });
+ }else{
+  musicOn=true;
+  musicUnlocked=true;
+  setMusicStatus();
+ }
+}
+
+function unlockAndStartMusic(){
+ const audio=bgMusic();
+ if(!audio)return;
+ if(audio.paused)startBackgroundMusic();
+ else{musicOn=true;setMusicStatus();}
+}
+
+function toggleMusic(){
+ const audio=bgMusic();
+ if(!audio)return;
+ if(audio.paused)startBackgroundMusic();
+ else{
+  audio.pause();
+  musicOn=false;
+  musicUnlocked=true;
+  setMusicStatus();
+ }
+}
+
+function activateExperience(){
+ unlockAndStartMusic();
+ if(!welcomeSpoken&&!welcomeQueued)speakWelcome();
+}
+
+// Jalankan seawal mungkin ketika dokumen siap; juga tangani pemulihan tab.
+function launchWelcomeAndMusic(){
+ startBackgroundMusic();
+ speakWelcome();
+}
+if(document.readyState==='loading'){
+ document.addEventListener('DOMContentLoaded',launchWelcomeAndMusic,{once:true});
+}else{
+ launchWelcomeAndMusic();
+}
+window.addEventListener('pageshow',()=>{
+ const audio=bgMusic();
+ if(audio&&audio.paused&&!musicUnlocked)startBackgroundMusic();
+ if(!welcomeSpoken&&!welcomeQueued)speakWelcome();
+});
+
+// Fallback hanya jika browser memblokir autoplay bersuara.
+document.addEventListener('pointerdown',activateExperience,{once:true,capture:true});
+document.addEventListener('keydown',activateExperience,{once:true,capture:true});
+
+/* MODAL */
+
+function showModal(icon,title,text){
+ document.getElementById('modalIcon').textContent=icon;
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalText').textContent=text;
+ document.getElementById('modal').classList.add('show');
+}
+
+function closeModal(){
+ document.getElementById('modal').classList.remove('show');
+}
+
+/* TOPIK MATERI */
+
+function showTopic(level,index){
+ const pageId='#level'+level+(level===1?'':'page');
+ const page=document.querySelector(pageId);
+ const topic=document.getElementById('topic'+level+'-'+index);
+ const buttons=page?page.querySelectorAll('.lesson-menu button'):[];
+ if(!page||!topic||!buttons[index]){console.error('Materi/topik tidak ditemukan:',level,index);return;}
+ page.querySelectorAll('.topic').forEach(t=>t.classList.remove('active'));
+ buttons.forEach(b=>b.classList.remove('selected'));
+ topic.classList.add('active');
+ buttons[index].classList.add('selected');
+ // Peta visual hanya untuk subbab pembuka pada setiap bab.
+ const chapterMap=page.querySelector('.chapter-visual-map');
+ if(chapterMap){
+  chapterMap.hidden=index!==0;
+  chapterMap.style.display=index===0?'block':'none';
+ }
+ window.scrollTo({top:0,behavior:'auto'});
+}
+
+/* PUNNETT */
+
+function showPunnett(){
+ const el=document.getElementById('punnettExplain');
+ el.style.display=el.style.display==='none'?'block':'none';
+}
+
+/* PUNNETT DIHIBRID */
+
+const gametes=['BY','By','bY','by'];
+
+function makeDihybrid(){
+ let html='<table style="border-collapse:collapse;width:100%;text-align:center;font-weight:900">';
+ html+='<tr><th style="background:#1769c2;color:white;padding:10px">×</th>';
+ gametes.forEach(g=>html+='<th style="background:#1769c2;color:white;padding:10px">'+g+'</th>');
+ html+='</tr>';
+
+ for(let i=0;i<4;i++){
+  html+='<tr><th style="background:#1769c2;color:white;padding:10px">'+gametes[i]+'</th>';
+  for(let j=0;j<4;j++){
+   const B=gametes[i][0]+gametes[j][0];
+   const Y=gametes[i][1]+gametes[j][1];
+   const sort=x=>x.split('').sort().join('');
+   html+='<td style="background:#e4f6ed;padding:10px;border:2px solid white">'+sort(B)+sort(Y)+'</td>';
+  }
+  html+='</tr>';
+ }
+ html+='</table>';
+ document.getElementById('dihybridTable').innerHTML=html;
+}
+makeDihybrid();
+
+/* SISTEM NILAI */
+
+let completed=[];
+let totalScore=0;
+let totalCorrect=0;
+let totalWrong=0;
+let stars=0;
+
+const questions={
+ 1:[
+  {q:'Bagian DNA yang mengandung informasi genetik disebut ...',a:['Gen','Sel','Jaringan','Organ'],c:0,e:'Gen merupakan bagian DNA yang mengandung informasi genetik.'},
+  {q:'Susunan alel yang dimiliki organisme disebut ...',a:['Fenotipe','Genotipe','Kromosom','Gamet'],c:1,e:'Genotipe merupakan susunan genetik suatu organisme.'},
+  {q:'Pasangan alel Bb termasuk ...',a:['Homozigot','Heterozigot','Resesif murni','Dominan murni'],c:1,e:'Bb memiliki dua alel yang berbeda sehingga disebut heterozigot.'},
+  {q:'Ilmuwan yang dikenal sebagai Bapak Genetika adalah ...',a:['Charles Darwin','Gregor Mendel','Louis Pasteur','Isaac Newton'],c:1,e:'Gregor Johann Mendel melakukan percobaan menggunakan kacang ercis.'}
+ ],
+ 2:[
+  {q:'Hukum Mendel I dikenal sebagai hukum ...',a:['Asortasi bebas','Segregasi','Dominansi tidak sempurna','Interaksi gen'],c:1,e:'Hukum Mendel I disebut hukum segregasi.'},
+  {q:'Individu Bb menghasilkan jenis gamet ...',a:['Bb saja','BB dan bb','B dan b','B, b, dan Bb'],c:2,e:'Pasangan alel berpisah sehingga gamet membawa B atau b.'},
+  {q:'Persilangan Bb × Bb menghasilkan rasio genotipe ...',a:['3:1','1:2:1','9:3:3:1','1:1'],c:1,e:'Hasilnya BB, Bb, Bb, bb atau 1:2:1.'},
+  {q:'Pada persilangan BB × bb, seluruh keturunan F1 adalah ...',a:['BB','bb','Bb','B'],c:2,e:'Setiap keturunan memperoleh B dari induk pertama dan b dari induk kedua.'}
+ ],
+ 3:[
+  {q:'Hukum Mendel II disebut hukum ...',a:['Segregasi','Asortasi bebas','Dominansi','Mutasi'],c:1,e:'Hukum Mendel II adalah hukum asortasi bebas.'},
+  {q:'Individu BbYy dapat menghasilkan ... jenis gamet.',a:['2','3','4','8'],c:2,e:'Empat gametnya adalah BY, By, bY, dan by.'},
+  {q:'Rasio fenotipe persilangan dihibrid klasik adalah ...',a:['3:1','1:2:1','9:3:3:1','1:1'],c:2,e:'Rasio fenotipe F2 adalah 9:3:3:1.'},
+  {q:'Persilangan yang mengamati dua sifat beda disebut ...',a:['Monohibrid','Dihibrid','Resesif','Testcross'],c:1,e:'Dihibrid mengamati dua karakteristik sekaligus.'}
+ ],
+ 4:[
+  {q:'Penyimpangan semu Hukum Mendel berkaitan dengan ...',a:['Interaksi antargen','Hilangnya DNA','Tidak adanya kromosom','Pembelahan biner'],c:0,e:'Interaksi antargen dapat memengaruhi ekspresi fenotipe.'},
+  {q:'Gen yang menutupi ekspresi gen lain disebut ...',a:['Hipostasis','Epistasis','Alel resesif','Gamet'],c:1,e:'Gen epistasis memengaruhi atau menutupi ekspresi gen hipostasis.'},
+  {q:'Rasio 12:3:1 sering dikaitkan dengan ...',a:['Epistasis dominan','Monohibrid','Segregasi','Dihibrid klasik'],c:0,e:'Epistasis dominan merupakan salah satu model interaksi gen dengan rasio 12:3:1.'},
+  {q:'Polimeri melibatkan ...',a:['Satu gen saja','Banyak gen yang memengaruhi satu sifat','Tidak ada gen','Satu kromosom saja'],c:1,e:'Polimeri melibatkan beberapa gen yang memengaruhi satu karakteristik.'}
+ ]
+};
+
+let gamePositions={1:0,2:0,3:0,4:0};
+let gameScores={1:0,2:0,3:0,4:0};
+
+function renderGame(level){
+ const box=(document.getElementById('gamePlay')?.classList.contains('active') && activeAdventureGame===level) ? document.getElementById('gamePlayBox') : document.getElementById('game'+level);
+ const data=questions[level];
+ const pos=gamePositions[level];
+
+ if(pos>=data.length){
+  box.innerHTML='<h3>🎉 MISI SELESAI!</h3><p>Skor permainanmu: '+gameScores[level]+'</p><button class="primary" onclick="restartGame('+level+')">ULANGI PERMAINAN</button>';
+  return;
+ }
+
+ const q=data[pos];
+
+ box.innerHTML=`
+  <div style="display:flex;justify-content:space-between">
+   <b>SOAL ${pos+1}/${data.length}</b>
+   <span class="score">⭐ ${gameScores[level]} poin</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:${(pos/data.length)*100}%"></div></div>
+  <div class="game-question">${q.q}</div>
+  <div class="answer-list">
+   ${q.a.map((a,i)=>`<button class="answer" onclick="answerGame(${level},${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}
+  </div>
+  <div id="feedback${level}" class="feedback"></div>
+  <button id="next${level}" class="primary" style="display:none;margin-top:15px" onclick="nextGame(${level})">SOAL BERIKUTNYA →</button>
+ `;
+}
+
+function answerGame(level,choice){
+ const pos=gamePositions[level];
+ const q=questions[level][pos];
+ const buttons=document.querySelectorAll('#game'+level+' .answer');
+ buttons.forEach(b=>b.disabled=true);
+
+ const correct=choice===q.c;
+ buttons[choice].classList.add(correct?'correct':'wrong');
+ buttons[q.c].classList.add('correct');
+
+ const feedback=document.getElementById('feedback'+level);
+ feedback.className='feedback show';
+ feedback.style.background=correct?'#e1f8eb':'#fff0e5';
+ feedback.innerHTML=(correct?'✅ Jawaban benar!':'💡 Belum tepat.')+'<br>'+q.e;
+
+ if(correct){
+  gameScores[level]+=25;
+  totalCorrect++;
+ }else{
+  totalWrong++;
+ }
+
+ document.getElementById('next'+level).style.display='inline-block';
+}
+
+function nextGame(level){
+ gamePositions[level]++;
+ renderGame(level);
+}
+
+function restartGame(level){
+ gamePositions[level]=0;
+ gameScores[level]=0;
+ renderGame(level);
+}
+
+
+/* GAME PER BAB: AKTIVITAS BERAGAM, BUKAN HANYA PILIHAN GANDA */
+const adventureTasks = {
+  1: [
+    {type:'sort',title:'Misi 1 · Laboratorium Klasifikasi',prompt:'Kamu menjadi detektif di laboratorium benih. Baca setiap bukti, lalu pindahkan kartu ke laci kategori yang tepat. Klik kartu kemudian klik laci, atau seret kartunya.',bins:['Genotipe','Fenotipe','Alel','Materi genetik'],cards:[
+      {label:'Bb',bin:'Genotipe'},{label:'Biji bulat',bin:'Fenotipe'},{label:'B atau b',bin:'Alel'},{label:'DNA',bin:'Materi genetik'}
+    ],explain:'Bb adalah susunan alel (genotipe), biji bulat merupakan sifat yang tampak (fenotipe), B dan b adalah alel, sedangkan DNA menyimpan informasi genetik.'},
+    {type:'assign',title:'Misi 2 · Arsip Generasi',prompt:'Pasangkan istilah persilangan dengan maknanya.',items:[
+      {label:'P (Parental)',options:['Generasi induk','Keturunan pertama','Keturunan kedua'],answer:'Generasi induk'},
+      {label:'F1',options:['Generasi induk','Keturunan pertama','Keturunan kedua'],answer:'Keturunan pertama'},
+      {label:'F2',options:['Generasi induk','Keturunan pertama','Keturunan kedua'],answer:'Keturunan kedua'}
+    ],explain:'P adalah induk yang disilangkan, F1 merupakan keturunan pertama, dan F2 merupakan keturunan dari persilangan atau penyerbukan F1.'},
+    {type:'assign',title:'Misi 3 · Baca Kode Genetika',prompt:'Tentukan fenotipe setiap tanaman berdasarkan B dominan untuk biji bulat dan b resesif untuk biji keriput.',items:[
+      {label:'BB',options:['Bulat','Keriput'],answer:'Bulat'},
+      {label:'Bb',options:['Bulat','Keriput'],answer:'Bulat'},
+      {label:'bb',options:['Bulat','Keriput'],answer:'Keriput'}
+    ],explain:'Pada dominansi penuh, BB dan Bb menampilkan biji bulat. Fenotipe keriput muncul pada bb.'}
+  ],
+  2: [
+    {type:'sort',title:'Misi 1 · Pisahkan Pasangan Alel',prompt:'Kebun ercis akan melakukan penyerbukan. Induk memiliki genotipe Bb. Pisahkan kartu alel B dan b ke dua kantong gamet. Ingat, satu gamet hanya membawa satu alel.',bins:['Gamet 1','Gamet 2'],cards:[
+      {label:'B',bin:'Gamet 1'},{label:'b',bin:'Gamet 2'}
+    ],explain:'Pada meiosis, pasangan alel berpisah. Individu Bb menghasilkan gamet B dan b; bukan gamet Bb.'},
+    {type:'fill',title:'Misi 2 · Rakit Kotak Punnett',prompt:'Persilangan Bb × Bb. Isi empat kotak keturunan dengan menggabungkan gamet dari induk baris dan kolom.',labels:['B × B','B × b','b × B','b × b'],options:['BB','Bb','bb'],answers:['BB','Bb','Bb','bb'],explain:'Kombinasi hasil persilangan adalah BB, Bb, Bb, dan bb. Dua kotak heterozigot sama-sama menghasilkan Bb.'},
+    {type:'ratio',title:'Misi 3 · Hitung Hasil F2',prompt:'Lengkapi rasio persilangan Bb × Bb. Masukkan angka untuk rasio genotipe BB : Bb : bb dan fenotipe bulat : keriput.',fields:[
+      {label:'BB',answer:'1'},{label:'Bb',answer:'2'},{label:'bb',answer:'1'},{label:'Bulat',answer:'3'},{label:'Keriput',answer:'1'}
+    ],explain:'Rasio genotipe adalah 1 : 2 : 1, sedangkan rasio fenotipe pada dominansi penuh adalah 3 : 1.'}
+  ],
+  3: [
+    {type:'assign',title:'Misi 1 · Rakit Empat Gamet',prompt:'Kamu mengelola kebun dengan dua karakter biji. Susun empat paket gamet untuk tanaman BbYy dengan mengambil satu alel dari setiap pasangan.',items:[
+      {label:'Gamet 1',options:['BY','By','bY','by'],answer:'BY'},
+      {label:'Gamet 2',options:['BY','By','bY','by'],answer:'By'},
+      {label:'Gamet 3',options:['BY','By','bY','by'],answer:'bY'},
+      {label:'Gamet 4',options:['BY','By','bY','by'],answer:'by'}
+    ],explain:'Empat kombinasi gamet dari BbYy adalah BY, By, bY, dan by. Setiap gamet membawa satu alel dari masing-masing lokus.'},
+    {type:'sort',title:'Misi 2 · Kelompokkan Fenotipe',prompt:'Kelompokkan hasil keturunan berdasarkan dua sifat: bentuk biji (B bulat, b keriput) dan warna biji (Y kuning, y hijau).',bins:['Bulat kuning','Bulat hijau','Keriput kuning','Keriput hijau'],cards:[
+      {label:'B-Y-',bin:'Bulat kuning'},{label:'B-yy',bin:'Bulat hijau'},{label:'bbY-',bin:'Keriput kuning'},{label:'bbyy',bin:'Keriput hijau'}
+    ],explain:'Tanda “-” berarti alel kedua pada lokus tersebut dapat dominan atau resesif. Pengelompokan menghasilkan empat kelas fenotipe.'},
+    {type:'ratio',title:'Misi 3 · Analisis Rasio Dihibrid',prompt:'Isi jumlah kelompok fenotipe pada persilangan BbYy × BbYy dengan asortasi bebas dan dominansi penuh.',fields:[
+      {label:'Bulat kuning',answer:'9'},{label:'Bulat hijau',answer:'3'},{label:'Keriput kuning',answer:'3'},{label:'Keriput hijau',answer:'1'}
+    ],explain:'Dari 16 kemungkinan kombinasi, rasio fenotipe dihibrid klasik adalah 9 : 3 : 3 : 1.'}
+  ],
+  4: [
+    {type:'assign',title:'Misi 1 · Laboratorium Misteri Gen',prompt:'Cocokkan deskripsi kasus dengan jenis interaksi atau pola pewarisannya.',items:[
+      {label:'Bentuk jengger ayam dari kombinasi dua gen',options:['Atavisme','Kriptomeri','Polimeri','Epistasis'],answer:'Atavisme'},
+      {label:'Ekspresi pigmen seolah tersembunyi oleh gen lain',options:['Atavisme','Kriptomeri','Polimeri','Epistasis'],answer:'Kriptomeri'},
+      {label:'Banyak gen berkontribusi pada satu sifat bertingkat',options:['Atavisme','Kriptomeri','Polimeri','Epistasis'],answer:'Polimeri'},
+      {label:'Satu gen menutupi ekspresi gen lain',options:['Atavisme','Kriptomeri','Polimeri','Epistasis'],answer:'Epistasis'}
+    ],explain:'Atavisme pada contoh jengger ayam melibatkan kombinasi dua gen; kriptomeri melibatkan ekspresi yang tersembunyi; polimeri melibatkan banyak gen; epistasis adalah penutupan atau modifikasi ekspresi gen lain.'},
+    {type:'assign',title:'Misi 2 · Pasangkan Rasio',prompt:'Hubungkan model interaksi gen dengan rasio fenotipe yang biasa digunakan pada contoh pembelajaran.',items:[
+      {label:'Atavisme · jengger ayam',options:['9 : 3 : 3 : 1','9 : 3 : 4','1 : 4 : 6 : 4 : 1','12 : 3 : 1'],answer:'9 : 3 : 3 : 1'},
+      {label:'Kriptomeri · model Linaria',options:['9 : 3 : 3 : 1','9 : 3 : 4','1 : 4 : 6 : 4 : 1','12 : 3 : 1'],answer:'9 : 3 : 4'},
+      {label:'Polimeri · model aditif dua gen',options:['9 : 3 : 3 : 1','9 : 3 : 4','1 : 4 : 6 : 4 : 1','12 : 3 : 1'],answer:'1 : 4 : 6 : 4 : 1'},
+      {label:'Epistasis dominan',options:['9 : 3 : 3 : 1','9 : 3 : 4','1 : 4 : 6 : 4 : 1','12 : 3 : 1'],answer:'12 : 3 : 1'}
+    ],explain:'Rasio ini merupakan contoh model yang umum dipelajari. Rasio dapat berbeda bergantung pada mekanisme interaksi gen yang digunakan.'},
+    {type:'ratio',title:'Misi 3 · Bongkar Pola Epistasis',prompt:'Pada model epistasis dominan, rasio fenotipe F2 yang digunakan adalah 12 : 3 : 1. Masukkan ketiga angka secara berurutan.',fields:[
+      {label:'Kelompok fenotipe 1',answer:'12'},{label:'Kelompok fenotipe 2',answer:'3'},{label:'Kelompok fenotipe 3',answer:'1'}
+    ],explain:'Pada epistasis dominan, alel dominan pada satu lokus dapat menutupi ekspresi lokus lain sehingga beberapa genotipe masuk ke kelompok fenotipe yang sama.'}
+  ]
+};
+
+let adventureState={1:0,2:0,3:0,4:0};
+let adventureEarned={1:0,2:0,3:0,4:0};
+let selectedSortCard=null;
+window.sortPlacements={};
+
+function selectHubGame(level){
+ if(![1,2,3].includes(level))return;
+ activeAdventureGame=level;adventureDisplay='hub';currentAdventureDestination='hub';
+ const titles={1:'🧬 Genetic DNA Detective',2:'🌼 Monohybrid Garden Rescue',3:'🌻 Dihybrid Farm Challenge'};
+ const subtitles={1:'Amati kartu bukti dan kelompokkan konsep genetika pada kategori yang benar.',2:'Pisahkan alel B dan b, susun kotak Punnett, lalu hitung rasio keturunan.',3:'Susun kombinasi gamet dan kelompokkan hasil persilangan dua sifat.'};
+ const title=document.getElementById('hubGameTitle'),sub=document.getElementById('hubGameSubtitle');
+ if(title)title.textContent=titles[level];if(sub)sub.textContent=subtitles[level];
+ renderAdventureGame(level,'hub');
+}
+
+function gameHeroArt(level,pos){
+ const scenes={
+  1:[['🧬','🌱','🔎'],'LABORATORIUM DETEKTIF GENETIKA'],
+  2:[['🫛','🌼','🧫'],'KEBUN ERCHIS · MISI SEGREGASI'],
+  3:[['🌕','🟢','🌻'],'KEBUN DUA SIFAT · MISI ASORTASI'],
+  4:[['🌺','🐓','🧩'],'LABORATORIUM INTERAKSI GEN']
+ };
+ const scene=scenes[level]||scenes[1];
+ return `<div class="game-hero-art"><div class="hero-object">${scene[0][0]}</div><div class="hero-object">${scene[0][1]}</div><div class="hero-object">${scene[0][2]}</div><div class="game-hero-caption">${scene[1]} · TANTANGAN ${pos+1}</div></div>`;
+}
+
+function renderAdventureGame(level, destination='auto'){
+ const useStandalone = destination==='standalone' || (destination==='auto' && adventureDisplay==='standalone' && activeAdventureGame===level && document.getElementById('gamePlay')?.classList.contains('active'));
+ const box = useStandalone ? document.getElementById('gamePlayBox') : (destination==='hub' || (destination==='auto' && currentAdventureDestination==='hub' && document.getElementById('games')?.classList.contains('active')) ? document.getElementById('hubGamePlayBox') : document.getElementById('game'+level));
+ const tasks=adventureTasks[level],pos=adventureState[level];
+ if(!box||!tasks)return;
+ if(pos>=tasks.length){
+  box.innerHTML=`<h3>🎉 MISI BAB ${level} SELESAI!</h3><p>Skor permainanmu: <strong>${adventureEarned[level]}</strong> / ${tasks.length*20}</p><p>Hebat! Kamu telah menyelesaikan aktivitas yang berbeda pada bab ini.</p><button class="primary" onclick="restartAdventureGame(${level})">ULANGI SEMUA MISI</button>`;
+  gameScores[level]=adventureEarned[level];
+  if(!completed.includes(level)) completeLevel(level);
+  return;
+ }
+ const t=tasks[pos];let activity='';
+ if(t.type==='sort'){
+  activity=`<p><strong>Amati kartu bergambar berikut, lalu tempatkan pada laci yang sesuai.</strong></p><div id="sortCards${level}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:15px 0">${t.cards.map((c,i)=>{const icon=({ 'Bb':'🧬','Biji bulat':'🟡','B atau b':'🔠','DNA':'🧬','B':'🅱️','b':'🅱️','B-Y-':'🌕🌼','B-yy':'🌕🟢','bbY-':'🟢🌼','bbyy':'🟢🟢' })[c.label]||'🔎';return `<button class="visual" draggable="true" data-card="${i}" onclick="selectSortCard(${level},${i})" ondragstart="dragSortCard(event,${level},${i})" style="border:2px solid #9fc8e8;cursor:grab;min-height:112px;box-shadow:0 5px 14px #28577f18"><span class="game-picture-card"><span class="picture">${icon}</span><strong>${c.label}</strong><small>KARTU BUKTI ${i+1}</small></span></button>`;}).join('')}</div><p id="sortHint${level}" class="info">1. Pilih kartu bergambar. 2. Pilih laci kategori. Kamu juga bisa menyeret kartu ke laci.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${t.bins.map((b,i)=>{const icon=({'Genotipe':'🧬','Fenotipe':'🌱','Alel':'🔤','Materi genetik':'🧬','Gamet 1':'🧫','Gamet 2':'🧫','Bulat kuning':'🌕🌼','Bulat hijau':'🌕🟢','Keriput kuning':'🟢🌼','Keriput hijau':'🟢🟢'})[b]||'🗂️';return `<button class="visual" data-bin="${i}" ondragover="event.preventDefault()" ondrop="dropSortCard(event,${level},${i})" onclick="placeSortCard(${level},${i})" style="cursor:pointer;border:2px dashed #78add9;min-height:112px"><span style="display:block;font-size:29px;margin-bottom:6px">${icon}</span><strong>${b}</strong><div id="binCount${level}-${i}" style="font-size:12px;margin-top:6px">Tempatkan kartu di sini</div></button>`;}).join('')}</div><div id="sortPlaced${level}" style="margin-top:12px;font-weight:800"></div>`;
+ }else if(t.type==='assign'){
+  activity=t.items.map((it,i)=>`<label style="display:block;margin:12px 0;font-weight:900">${it.label}<select id="task${level}-${pos}-${i}" style="display:block;width:100%;margin-top:7px;padding:12px;border:2px solid #cfe3f5;border-radius:12px;color:#28577f;font:inherit"><option value="">-- Pilih pasangan --</option>${it.options.map(o=>`<option>${o}</option>`).join('')}</select></label>`).join('');
+ }else if(t.type==='fill'){
+  activity=`<div class="punnett">${t.labels.map((label,i)=>`<div class="head" style="font-size:14px">${label}</div><div><select id="task${level}-${pos}-${i}" style="width:100%;padding:8px;border:1px solid #bdd6ee;border-radius:8px"><option value="">?</option>${t.options.map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('')}</div>`;
+ }else if(t.type==='ratio'){
+  activity=`<div class="two-col">${t.fields.map((f,i)=>`<label class="visual"><strong>${f.label}</strong><input id="task${level}-${pos}-${i}" inputmode="numeric" placeholder="Isi angka" style="display:block;width:100%;padding:12px;margin-top:8px;border:2px solid #cfe3f5;border-radius:12px;text-align:center;font-size:18px"></label>`).join('')}</div>`;
+ }
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>MISI ${pos+1}/${tasks.length}</strong><span class="score">⭐ ${adventureEarned[level]} poin</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pos/tasks.length*100}%"></div></div><h3 style="margin-top:18px">${t.title}</h3>${gameHeroArt(level,pos)}<div class="game-question">${t.prompt}</div>${activity}<div id="adventureFeedback${level}" class="feedback"></div><div class="game-actions"><button class="primary" onclick="checkAdventureTask(${level})">PERIKSA HASIL</button><button class="secondary" onclick="resetAdventureTask(${level})">ULANGI MISI INI</button></div><button id="adventureNext${level}" class="primary" style="display:none;margin-top:15px" onclick="nextAdventureTask(${level})">MISI BERIKUTNYA →</button>`;
+ if(box.id==='hubGamePlayBox')box.dataset.loaded='true';
+ selectedSortCard=null;
+ if(t.type==='sort')window.sortPlacements[level]={};
+}
+
+function selectSortCard(level,index){
+ const t=adventureTasks[level][adventureState[level]];selectedSortCard=index;
+ document.getElementById('sortHint'+level).textContent='Kartu "'+t.cards[index].label+'" dipilih. Sekarang klik kategori tujuan.';
+}
+
+function placeSortCard(level,binIndex){
+ if(selectedSortCard===null)return;
+ const t=adventureTasks[level][adventureState[level]],placements=window.sortPlacements[level];
+ placements[selectedSortCard]=t.bins[binIndex];
+ const card=document.querySelector(`#sortCards${level} [data-card="${selectedSortCard}"]`);
+ if(card){card.disabled=true;card.style.opacity='.45';}
+ document.getElementById(`binCount${level}-${binIndex}`).textContent=Object.keys(placements).filter(k=>placements[k]===t.bins[binIndex]).length+' kartu ditempatkan';
+ document.getElementById('sortPlaced'+level).textContent=Object.keys(placements).length+' / '+t.cards.length+' kartu telah ditempatkan';
+ selectedSortCard=null;
+}
+
+function dragSortCard(ev,level,index){ev.dataTransfer.setData('text/plain',String(index));}
+function dropSortCard(ev,level,binIndex){ev.preventDefault();selectedSortCard=Number(ev.dataTransfer.getData('text/plain'));placeSortCard(level,binIndex);}
+
+function checkAdventureTask(level){
+ const t=adventureTasks[level][adventureState[level]];let correct=true,details=[];
+ if(t.type==='sort'){
+  const p=window.sortPlacements[level]||{};correct=t.cards.every((c,i)=>p[i]===c.bin);
+  details=t.cards.map((c,i)=>`${c.label}: ${p[i]===c.bin?'tepat':'seharusnya '+c.bin}`);
+ }else{
+  const rows=t.items||t.labels||t.fields;
+  const values=rows.map((_,i)=>document.getElementById(`task${level}-${adventureState[level]}-${i}`).value.trim());
+  const expected=t.answers||rows.map(x=>x.answer);
+  correct=values.every((v,i)=>v===expected[i]);
+  details=rows.map((x,i)=>`${x.label||x}: ${values[i]===expected[i]?'tepat':'jawaban: '+expected[i]}`);
+ }
+ const fb=document.getElementById('adventureFeedback'+level);fb.className='feedback show';fb.style.background=correct?'#e1f8eb':'#fff0e5';
+ fb.innerHTML=(correct?'🌟 Semua tepat! Kamu mendapat 20 poin.':'💡 Masih ada yang perlu diperbaiki. Periksa kembali petunjuknya.')+'<br>'+details.join('<br>')+'<br><br><strong>Penjelasan:</strong> '+t.explain;
+ if(correct){
+  adventureEarned[level]+=20;gameScores[level]=adventureEarned[level];totalCorrect++;
+  const scoreNode=(adventureDisplay==='standalone' && activeAdventureGame===level && document.getElementById('gamePlay')?.classList.contains('active'))?document.querySelector('#gamePlayBox .score'):document.querySelector(`#game${level} .score`);if(scoreNode)scoreNode.textContent='⭐ '+adventureEarned[level]+' poin';
+ }else{totalWrong++;}
+ // Setelah pembahasan tampil, siswa boleh melanjutkan ke misi berikutnya.
+ // Ini mencegah permainan terkunci di indikator 1/3 ketika jawaban pertama belum tepat.
+ const nextButton=document.getElementById('adventureNext'+level);
+ if(nextButton){
+  nextButton.style.display='inline-block';
+  nextButton.textContent=correct?'MISI BERIKUTNYA →':'SUDAH MEMBACA PEMBAHASAN · LANJUT →';
+ }
+}
+
+function resetAdventureTask(level){renderAdventureGame(level, activeAdventureGame===level && currentAdventureDestination==='standalone' ? 'standalone' : (activeAdventureGame===level && currentAdventureDestination==='hub' ? 'hub' : 'embedded'));}
+function nextAdventureTask(level){adventureState[level]++;renderAdventureGame(level, activeAdventureGame===level && currentAdventureDestination==='standalone' ? 'standalone' : (activeAdventureGame===level && currentAdventureDestination==='hub' ? 'hub' : 'embedded'));}
+function restartAdventureGame(level){adventureState[level]=0;adventureEarned[level]=0;gameScores[level]=0;renderAdventureGame(level, activeAdventureGame===level && currentAdventureDestination==='standalone' ? 'standalone' : (activeAdventureGame===level && currentAdventureDestination==='hub' ? 'hub' : 'embedded'));}
+[1,2,3,4].forEach(renderAdventureGame);
+
+
+/* PENYELESAIAN LEVEL */
+
+function completeLevel(n){
+ if(!completed.includes(n)){
+  completed.push(n);
+  const earned=gameScores[n]||0;
+  stars+=Math.max(1,Math.floor(earned/25));
+  totalScore+=earned;
+ }
+ updateProgress();
+
+ if(n<4){
+  showModal('⭐','Level '+n+' Selesai!','Hebat! Kamu telah menyelesaikan level ini. Bersiaplah untuk petualangan berikutnya.');
+ }else{
+  showModal('🏆','Empat Misi Selesai!','Kamu berhasil menyelesaikan seluruh permainan berlevel. Sekarang hadapi tantangan akhir!');
+ }
+}
+
+function updateJourneyLocks(){
+ for(let i=1;i<=4;i++){
+  const stop=document.querySelector('#map .stop-'+(['one','two','three','four'][i-1]));
+  if(!stop)continue;
+  const unlocked=(i===1 || completed.includes(i-1));
+  stop.classList.toggle('is-locked',!unlocked);
+  stop.setAttribute('aria-disabled',String(!unlocked));
+  const lock=stop.querySelector('.journey-lock');
+  if(lock)lock.textContent=unlocked?'🔓':'🔒';
+  const action=stop.querySelector('em');
+  if(action)action.textContent=completed.includes(i)?'⭐ Sudah diselesaikan':(unlocked?'▶ Mulai berjalan':'🔒 Selesaikan pos sebelumnya');
+ }
+}
+
+function updateProgress(){
+ document.getElementById('progressText').textContent=completed.length+'/4 Misi';
+ document.getElementById('progressFill').style.width=(completed.length/4*100)+'%';
+ document.getElementById('starTotal').textContent=stars;
+
+ for(let i=1;i<=4;i++){
+  const el=document.getElementById('level'+i);
+  if(!el)continue;
+  if(completed.includes(i)){
+   el.classList.remove('locked');
+   el.querySelector('strong').textContent='⭐ Selesai · Mainkan Lagi →';
+  }else if(i===1||completed.includes(i-1)){
+   el.classList.remove('locked');
+   el.querySelector('strong').textContent='🚀 Mulai Eksplorasi →';
+  }
+ }
+
+ updateJourneyLocks();
+ if(completed.length===4){
+  const btn=document.createElement('button');
+  btn.className='primary';
+  btn.textContent='👑 HADAPI FINAL BOSS';
+  btn.style.display='block';
+  btn.style.margin='25px auto';
+  btn.onclick=startFinal;
+  const grid=document.querySelector('#map .level-grid');
+  if(!document.getElementById('bossButton')){
+   btn.id='bossButton';
+   grid.after(btn);
+  }
+ }
+}
+
+/* FINAL BOSS */
+
+const finalQuestions=[
+ ...questions[1],...questions[2],...questions[3],...questions[4]
+];
+
+let finalPos=0;
+let finalRight=0;
+let finalWrong=0;
+let finalAnswered=false;
+
+function startFinal(){
+ if(completed.length<4){
+  showModal('🔒','Belum Terbuka','Selesaikan empat level terlebih dahulu.');
+  return;
+ }
+ finalPos=0;
+ finalRight=0;
+ finalWrong=0;
+ renderFinal();
+ openPage('finalboss');
+}
+
+function renderFinal(){
+ const box=document.getElementById('finalGame');
+
+ if(finalPos>=finalQuestions.length){
+  finishFinal();
+  return;
+ }
+
+ finalAnswered=false;
+ const q=finalQuestions[finalPos];
+
+ box.innerHTML=`
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+   <strong>PERTANYAAN ${finalPos+1}/${finalQuestions.length}</strong>
+   <strong>⭐ ${finalRight*10} POIN</strong>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:${finalPos/finalQuestions.length*100}%"></div></div>
+  <div class="game-question">${q.q}</div>
+  <div class="answer-list">
+   ${q.a.map((a,i)=>`<button class="answer" onclick="finalAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}
+  </div>
+  <div id="finalFeedback" class="feedback"></div>
+  <button id="finalNext" class="primary" style="display:none;margin-top:15px" onclick="finalNext()">LANJUT →</button>
+ `;
+}
+
+function finalAnswer(i){
+ if(finalAnswered)return;
+ finalAnswered=true;
+
+ const q=finalQuestions[finalPos];
+ const buttons=document.querySelectorAll('#finalGame .answer');
+ buttons.forEach(b=>b.disabled=true);
+ const correct=i===q.c;
+
+ buttons[i].classList.add(correct?'correct':'wrong');
+ buttons[q.c].classList.add('correct');
+
+ const fb=document.getElementById('finalFeedback');
+ fb.className='feedback show';
+ fb.style.background=correct?'#e1f8eb':'#fff0e5';
+ fb.innerHTML=(correct?'🎉 BENAR!':'💡 BELUM TEPAT!')+'<br>'+q.e;
+
+ if(correct)finalRight++;
+ else finalWrong++;
+
+ document.getElementById('finalNext').style.display='inline-block';
+}
+
+function finalNext(){
+ finalPos++;
+ renderFinal();
+}
+
+function finishFinal(){
+ const score=finalRight*10;
+ document.getElementById('finalScore').textContent=score;
+ document.getElementById('finalStars').textContent=stars;
+ document.getElementById('finalCorrect').textContent=finalRight;
+ document.getElementById('finalWrong').textContent=finalWrong;
+ openPage('result');
+}
+
+function printCertificate(){
+ const name=document.getElementById('playerName').value.trim();
+ if(!name){
+  alert('Masukkan nama terlebih dahulu!');
+  return;
+ }
+ window.print();
+}
+
+/* INISIALISASI */
+
+updateProgress();
+
+</script>
+
+<style>
+@media print{
+ body{background:white}
+ body *{visibility:hidden!important}
+ #arcadeCertificateArea,#arcadeCertificateArea *{visibility:visible!important}
+ #arcadeCertificateArea{display:block!important;position:absolute;left:0;top:0;width:100%;margin:0!important;padding:0!important;box-shadow:none!important}
+ #arcadeCertificate{max-width:none!important;width:95%!important;margin:10px auto!important;page-break-inside:avoid}
+ #arcadeCertificate .no-print,#arcadePlayerName,#arcadeCertificateHint{display:none!important}
+ .bg-decoration,.topbar,.nav-btn,.primary,.secondary,.footer{display:none!important}
+ .page{display:none!important}
+ #games.page{display:block!important;padding:0!important}
+ #arcadeCertificateArea{display:block!important}
+ #result{display:none!important}
+ .certificate{margin:20px auto}
+}
+</style>
+
+<style id="genetic-game-visual-upgrade">
+#games .level-grid{align-items:stretch}
+#games .level-card{position:relative;overflow:hidden;border:1px solid #ffffffaa;background:linear-gradient(145deg,#ffffff 0%,#eef8ff 48%,#f4edff 100%);box-shadow:0 15px 30px #345a8a24,inset 0 2px 0 #fff;transition:transform .22s,box-shadow .22s}
+#games .level-card:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 22px 38px #345a8a35}
+#games .level-card:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-65px;top:-75px;background:linear-gradient(135deg,#8ee9dc88,#a994f588);pointer-events:none}
+#games .level-card>*{position:relative;z-index:1}
+#gamePlayBox{border-radius:26px;background:linear-gradient(145deg,#f9fdff,#edf5ff 55%,#f7efff);border:1px solid #fff;box-shadow:inset 0 2px 0 #fff,0 16px 35px #244c7820;padding:clamp(16px,3vw,28px)}
+.game-hero-art{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,24px);flex-wrap:wrap;margin:12px 0 18px;padding:18px;border-radius:22px;background:linear-gradient(125deg,#d9f8f2,#e4e9ff 55%,#ffe9df);box-shadow:inset 0 3px 8px #fff,0 10px 22px #315b8c20}
+.game-hero-art .hero-object{width:clamp(76px,13vw,112px);height:clamp(76px,13vw,112px);display:grid;place-items:center;border-radius:25px;background:linear-gradient(145deg,#fff,#e8f2ff);font-size:clamp(42px,7vw,64px);box-shadow:8px 9px 18px #365a8528,-4px -4px 12px #fff;transform:rotate(-3deg)}
+.game-hero-art .hero-object:nth-child(2){transform:translateY(-7px) rotate(3deg);background:linear-gradient(145deg,#fff8dc,#ffe9bc)}
+.game-hero-art .hero-object:nth-child(3){transform:rotate(-2deg);background:linear-gradient(145deg,#f4eaff,#e4d8ff)}
+.game-hero-caption{font-weight:900;color:#31577f;text-align:center;width:100%;font-size:13px;letter-spacing:.06em}
+.game-picture-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:19px;background:linear-gradient(145deg,#fff,#eaf4ff);box-shadow:7px 8px 15px #315b8c20,inset 0 2px 0 #fff;border:1px solid #fff;min-height:132px}
+.game-picture-card .picture{width:70px;height:70px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#e5fbf5,#e9e4ff);font-size:42px;box-shadow:5px 6px 12px #315b8c22,inset 0 2px 0 #fff}
+.game-picture-card strong{font-size:17px;color:#234d78}
+.game-picture-card small{font-weight:800;color:#7187a2}
+#gamePlayBox .visual{border-radius:19px!important;background:linear-gradient(145deg,#fff,#edf6ff)!important;box-shadow:7px 8px 17px #315b8c20,inset 0 2px 0 #fff!important;transition:transform .18s,box-shadow .18s}
+#gamePlayBox .visual:hover{transform:translateY(-4px);box-shadow:9px 12px 20px #315b8c2b!important}
+#gamePlayBox select,#gamePlayBox input{background:linear-gradient(145deg,#fff,#f1f7ff);box-shadow:inset 2px 3px 7px #315b8c12;border:2px solid #c8dcf4!important}
+#gamePlayBox .game-question{border-radius:17px;padding:16px;background:linear-gradient(120deg,#e5f8f4,#edf0ff);border:1px solid #fff;box-shadow:inset 0 2px 0 #fff;color:#31577f;line-height:1.7}
+#gamePlayBox .progress-bar{height:13px;border-radius:20px;overflow:hidden;background:#dce8f8;box-shadow:inset 0 2px 5px #315b8c20}
+#gamePlayBox .progress-fill{border-radius:20px;background:linear-gradient(90deg,#37c9b0,#7185f2,#c17be8)}
+#gamePlayBox .score{border-radius:30px;padding:8px 14px;background:linear-gradient(145deg,#fff4c9,#ffe39a);box-shadow:4px 5px 10px #9a762b25;color:#78551c}
+@media(max-width:600px){#gamePlayBox{padding:13px}.game-hero-art{gap:9px;padding:12px}.game-picture-card{min-height:115px}}
+</style>
+
+<style id="revision-subchapter-text-contrast">
+.lesson-heading{
+  background:linear-gradient(125deg,#1557a6 0%,#365fc5 48%,#704ac2 100%) !important;
+  color:#ffffff !important;
+  text-shadow:0 2px 5px rgba(10,28,70,.28) !important;
+}
+.lesson-heading h1,.lesson-heading h2,.lesson-heading h3,
+.lesson-heading p,.lesson-heading span,.lesson-heading strong,
+.lesson-heading small,.lesson-heading label{
+  color:#ffffff !important;
+  text-shadow:0 2px 5px rgba(10,28,70,.28) !important;
+}
+.lesson-menu{
+  background:linear-gradient(145deg,#e8f5ff 0%,#f0edff 55%,#e7fbf4 100%) !important;
+}
+.lesson-menu button{
+  background:linear-gradient(145deg,#ffffff 0%,#edf4ff 100%) !important;
+  color:#173b70 !important;
+  border:1px solid #cbdcf5 !important;
+  text-shadow:none !important;
+  font-weight:900 !important;
+}
+.lesson-menu button:hover{
+  background:linear-gradient(120deg,#d9f8f0 0%,#e2e8ff 100%) !important;
+  color:#173b70 !important;
+}
+.lesson-menu button.selected{
+  background:linear-gradient(120deg,#087f8c 0%,#315fbd 55%,#6545b5 100%) !important;
+  color:#ffffff !important;
+  border:1px solid #ffffff !important;
+  text-shadow:0 1px 3px rgba(12,25,65,.35) !important;
+}
+.topic > .card > h2,.topic .card h2{
+  color:#173d78 !important;
+  text-shadow:0 1px 0 #ffffff !important;
+}
+.topic .card h3{color:#175ca5 !important;}
+.topic .card h4{color:#294c91 !important;}
+.topic .visual strong,.topic .concept-visual strong{color:#173d70 !important;}
+.topic .info,.topic .green-info{color:#203653 !important;}
+.topic .info strong,.topic .green-info strong{color:#123c70 !important;}
+.topic .info p,.topic .green-info p,.topic .info li,.topic .green-info li{color:#203653 !important;}
+
+/* PETA PERJALANAN: visual rute petualangan, bukan daftar kartu materi */
+#map .journey-map{position:relative;max-width:1050px;height:590px;margin:24px auto 10px;border:4px solid #b8d8a2;border-radius:34px;overflow:hidden;background:radial-gradient(circle at 18% 18%,#e8f7d9 0 8%,transparent 9%),radial-gradient(circle at 78% 75%,#d9f0ce 0 10%,transparent 11%),linear-gradient(145deg,#dff2d2,#f8f2d5 52%,#d8edcf);box-shadow:inset 0 0 0 8px #ffffff80,0 14px 30px #315b3922}
+#map .journey-map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#8dbb7b55 1.5px,transparent 1.5px);background-size:24px 24px;opacity:.45}
+#map .journey-road{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#map .journey-stop,#map .journey-start,#map .journey-finish{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border-radius:20px;padding:12px 14px;box-shadow:0 7px 0 #00000016,0 10px 22px #254a2b20}
+#map .journey-stop{width:205px;min-height:142px;border:3px solid #fff;background:#fffdf4;color:#29452d;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#map .journey-stop:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 11px 0 #00000012,0 16px 25px #254a2b30}
+#map .journey-stop b{font-size:12px;letter-spacing:1.5px;color:#56854e}
+#map .journey-stop strong{font-size:16px;line-height:1.15}
+#map .journey-stop small{font-size:11px;line-height:1.3;color:#5c6b58}
+#map .journey-stop em{font-size:11px;font-style:normal;font-weight:800;color:#a36528;margin-top:3px}
+#map .stop-icon{font-size:28px;line-height:1.1}
+#map .stop-one{left:5%;bottom:15%} #map .stop-two{left:28%;top:38%} #map .stop-three{right:22%;top:12%} #map .stop-four{right:4%;bottom:23%}
+#map .journey-start,#map .journey-finish{background:#fff;border:3px dashed #d99a48;padding:10px 14px;min-width:132px}
+#map .journey-start{left:1.5%;bottom:2%} #map .journey-finish{right:1.5%;top:1.5%;border-color:#e0b43f}
+#map .journey-start span,#map .journey-finish span{font-size:26px}
+#map .journey-start b,#map .journey-finish b{font-size:12px;color:#795323}
+#map .journey-start small,#map .journey-finish small{font-size:10px;color:#65715e}
+#map .journey-sign{position:absolute;z-index:0;font-size:12px;font-weight:800;color:#4f8050;background:#ffffff9c;padding:7px 11px;border-radius:30px}
+#map .sign-a{left:28%;top:10%} #map .sign-b{left:48%;bottom:12%} #map .sign-c{right:31%;bottom:5%}
+#map .journey-hint{text-align:center;max-width:850px;margin:12px auto 20px;padding:13px 18px;background:#fff9e8;border:1px solid #ecd49b;border-radius:16px;color:#52634b}
+@media(max-width:700px){#map .journey-map{height:760px}#map .journey-road{opacity:.7}#map .journey-stop{width:164px;min-height:130px;padding:9px}#map .journey-stop strong{font-size:13px}#map .journey-stop small{font-size:10px}#map .stop-one{left:4%;bottom:14%}#map .stop-two{left:4%;top:34%}#map .stop-three{right:4%;top:13%}#map .stop-four{right:4%;bottom:18%}#map .journey-start{left:2%;bottom:1%}#map .journey-finish{right:2%;top:1%}#map .sign-a{left:34%;top:27%}#map .sign-b{left:40%;bottom:42%}#map .sign-c{right:34%;bottom:4%}}
+</style>
+
+</body>
+</html>
